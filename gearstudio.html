@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GearStudio | Leonardo Dogariu</title>
+  <meta name="description" content="GearStudio (formerly Forge) — automation engineering suite for Siemens TIA Portal projects, with the ArsenalStudio team server.">
+  <link rel="icon" type="image/png" sizes="32x32" href="img/gearstudio-favicon-32.png">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <style>
+    .product-title { display: flex; align-items: center; justify-content: center; gap: 0.35em; }
+    .product-title img { width: 1.05em; height: 1.05em; }
+    .product-title > span, .product-title .studio { display: inline; margin: 0; padding: 0; }
+    .product-title .studio { font-weight: 300; background: linear-gradient(90deg, #22D3EE, #3B82F6 55%, #A855F7);
+      -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .formerly { font-size: 0.85rem; color: var(--text-muted, #888); margin-top: 6px; }
+  </style>
+</head>
+<body class="app-page">
+
+  <div id="canvas-container"></div>
+
+  <nav>
+    <a href="index.html" class="brand">L.D. Software</a>
+    <div class="nav-links">
+      <a href="index.html" class="btn btn-outline">Back to Projects</a>
+    </div>
+  </nav>
+
+  <div class="fixed-app-header">
+    <div class="category-label">Siemens Automation Engineering</div>
+    <h1 class="product-title"><img src="img/gearstudio-mark.svg" alt=""><span>Gear<span class="studio">Studio</span></span></h1>
+    <div class="formerly">formerly Forge</div>
+    <div class="spin-hint">Use the mouse wheel or arrows to rotate</div>
+  </div>
+
+  <div class="carousel-nav">
+    <div class="nav-arrow left-arrow" onclick="rotateCarousel(1)">&#10094;</div>
+    <div class="nav-arrow right-arrow" onclick="rotateCarousel(-1)">&#10095;</div>
+  </div>
+
+  <div class="scene-3d">
+    <div class="carousel-3d">
+
+      <div class="panel-3d">
+        <h2>Distributed Architecture</h2>
+        <p>Forget isolated Excel sheets. GearStudio runs on a robust client/server architecture built for real plants — every change versioned, shared and safe.</p>
+        <ul>
+          <li><strong>ArsenalStudio:</strong> The self-hosted GearStudio server (it even runs on a Raspberry Pi) that stores every project and synchronizes in real time via SignalR — your data never leaves your own infrastructure.</li>
+          <li><strong>GearStudio desktop:</strong> A fast Windows client built to master your plant's complexity — saving hours of engineering and eliminating the error margin of manual work. Works offline too.</li>
+          <li><strong>Team &amp; Workspaces:</strong> Several engineers work on the same plant safely, with per-company workspace isolation and coordinated access that prevents overwrites and data loss.</li>
+        </ul>
+      </div>
+
+      <div class="panel-3d">
+        <h2>Automatic Code Generation</h2>
+        <p>Design your plant once and generate clean, ready-to-use Siemens TIA Portal code — I/O, logic, data and diagnostics — with a single click.</p>
+        <ul>
+          <li><strong>Target PLC — Siemens:</strong> Native generation for S7-1500 and S7-1200 (TIA Portal): SCL/DB source, UDTs and symbol tables, following Siemens naming and style conventions.</li>
+          <li><strong>Per-PLC engineering nodes:</strong> Hardware configuration, I/O Marshalling, Line Tracking, power-fail-safe Recipes and a Safe I/O diagnostics node — each sized to the CPU read from your hardware configuration.</li>
+          <li><strong>Reusable Functions library:</strong> A growing set of standalone, option-configurable TIA blocks — advanced PID, filters, ramps, totalizers, motor &amp; valve managers, datatype conversions, limit alarms and more — where you enable only what you need.</li>
+        </ul>
+      </div>
+
+      <div class="panel-3d">
+        <h2>TIA Openness Integration</h2>
+        <p>Go straight from GearStudio to your live TIA Portal project — no manual imports, no copy and paste.</p>
+        <ul>
+          <li><strong>Direct push to TIA Portal:</strong> Import the generated blocks, UDTs and PLC tags straight into the open project through the Openness API, with clean, controlled block numbering.</li>
+          <li><strong>WinCC Unified HMI:</strong> Generate the operator screens and PLC-connected HMI tags and bring them into the project.</li>
+          <li><strong>Traceable engineering flow:</strong> Design the logic in GearStudio and apply it to TIA Portal with full versioning and Check-In / Refresh against ArsenalStudio — no context switching between tools.</li>
+        </ul>
+      </div>
+
+      <div class="panel-3d">
+        <h2>Security &amp; Licensing</h2>
+        <p>Enterprise-grade protection for your intellectual property and your license.</p>
+        <ul>
+          <li><strong>Encrypted by design:</strong> AES-256-GCM encrypted project backups and Windows DPAPI for local credentials — your engineering data stays protected at rest.</li>
+          <li><strong>Hardware-bound licensing:</strong> A multi-factor hardware fingerprint anchored on the Windows Machine GUID ties each license to its authorized station and prevents unauthorized copies.</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="fixed-download-bar">
+    <a href="https://github.com/leo25122/GearStudio/releases/latest" class="btn btn-primary" style="font-size: 1.1rem; padding: 18px 48px;">Download GearStudio</a>
+  </div>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

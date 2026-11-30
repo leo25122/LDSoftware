@@ -3,81 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Forge | Leonardo Dogariu</title>
+  <title>Forge is now GearStudio | Leonardo Dogariu</title>
+  <!-- Forge was renamed GearStudio on 30/11/2026: old links land on the new page. -->
+  <meta http-equiv="refresh" content="0; url=gearstudio.html">
+  <link rel="canonical" href="gearstudio.html">
   <link rel="stylesheet" href="css/style.css">
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 </head>
 <body class="app-page">
-
-  <div id="canvas-container"></div>
-
-  <nav>
-    <a href="index.html" class="brand">L.D. Software</a>
-    <div class="nav-links">
-      <a href="index.html" class="btn btn-outline">Back to Projects</a>
-    </div>
-  </nav>
-
-  <div class="fixed-app-header">
-    <div class="category-label">Siemens Automation Engineering</div>
-    <h1>Forge</h1>
-    <div class="spin-hint">Use the mouse wheel or arrows to rotate</div>
-  </div>
-
-  <div class="carousel-nav">
-    <div class="nav-arrow left-arrow" onclick="rotateCarousel(1)">&#10094;</div>
-    <div class="nav-arrow right-arrow" onclick="rotateCarousel(-1)">&#10095;</div>
-  </div>
-
-  <div class="scene-3d">
-    <div class="carousel-3d">
-      
-      <div class="panel-3d">
-        <h2>Distributed Architecture</h2>
-        <p>Forget isolated Excel sheets. Forge runs on a robust client/server architecture built for real plants — every change versioned, shared and safe.</p>
-        <ul>
-          <li><strong>Arsenal Server:</strong> A self-hosted Forge server (running on a Raspberry Pi) that stores every project and synchronizes in real-time via SignalR — your data never leaves your own infrastructure.</li>
-          <li><strong>MainApp:</strong> A fast Windows desktop client built to master your plant's complexity — saving hours of engineering and eliminating the error margin of manual work.</li>
-          <li><strong>Team &amp; Workspaces:</strong> Several engineers work on the same plant safely, with per-company workspace isolation and coordinated access that prevents overwrites and data loss.</li>
-        </ul>
-      </div>
-
-      <div class="panel-3d">
-        <h2>Automatic Code Generation</h2>
-        <p>Design your plant once and generate clean, ready-to-use Siemens TIA Portal code — I/O, logic, data and diagnostics — with a single click.</p>
-        <ul>
-          <li><strong>Target PLC — Siemens:</strong> Native generation for S7-1500 and S7-1200 (TIA Portal): SCL/DB source, UDTs and symbol tables, following Siemens naming and style conventions.</li>
-          <li><strong>Per-PLC engineering nodes:</strong> Hardware configuration, I/O Marshalling, Line Tracking, power-fail-safe Recipes and a fail-safe Safe I/O node — each sized to the CPU read from your hardware configuration.</li>
-          <li><strong>Reusable Functions library:</strong> A growing arsenal of standalone, option-configurable TIA blocks — advanced PID, filters, ramps, totalizers, motor &amp; valve managers, datatype conversions, limit alarms and more — where you enable only what you need.</li>
-        </ul>
-      </div>
-
-      <div class="panel-3d">
-        <h2>TIA Openness Integration</h2>
-        <p>Go straight from Forge to your live TIA Portal project — no manual imports, no copy and paste.</p>
-        <ul>
-          <li><strong>Direct push to TIA Portal:</strong> Import the generated blocks, UDTs and PLC tags straight into the open project through the Openness API, with clean, controlled block numbering.</li>
-          <li><strong>WinCC Unified HMI:</strong> Generate the operator screens and PLC-connected HMI tags and bring them into the project.</li>
-          <li><strong>Traceable engineering flow:</strong> Design the logic in Forge and apply it to TIA Portal with full versioning and Check-In / Refresh against the Arsenal server — no context switching between tools.</li>
-        </ul>
-      </div>
-
-      <div class="panel-3d">
-        <h2>Security &amp; Licensing</h2>
-        <p>Enterprise-grade protection for your intellectual property and your license.</p>
-        <ul>
-          <li><strong>Encrypted by design:</strong> AES-256-GCM encrypted project backups and Windows DPAPI for local credentials — your engineering data stays protected at rest.</li>
-          <li><strong>Hardware-bound licensing:</strong> A multi-factor hardware fingerprint anchored on the Windows Machine GUID ties each license to its authorized station and prevents unauthorized copies.</li>
-        </ul>
-      </div>
-
-    </div>
-  </div>
-
-  <div class="fixed-download-bar">
-    <a href="https://github.com/leo25122/Forge/releases/download/v2.1.0/Forge_Setup_v2.1.0_beta.exe" class="btn btn-primary" style="font-size: 1.1rem; padding: 18px 48px;">Download Forge</a>
-  </div>
-
-  <script src="js/main.js"></script>
+  <p style="padding: 40px; text-align: center;">Forge is now <a href="gearstudio.html">GearStudio</a>.</p>
+  <script>location.replace('gearstudio.html');</script>
 </body>
 </html>
