@@ -1,0 +1,7 @@
+# Security contact for GearStudio and ArsenalStudio (RFC 9116).
+# Renew Expires (at most one year ahead) before it passes.
+Contact: mailto:leonardodogariu2512@gmail.com
+Expires: 2027-11-30T00:00:00.000Z
+Preferred-Languages: en, it
+Policy: https://ldsoftware-jade.vercel.app/gearstudio/security.html
+Canonical: https://ldsoftware-jade.vercel.app/.well-known/security.txt

@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GearStudio · Engineering database and code generator for TIA Portal projects</title>
+<meta name="title-en" content="GearStudio · Engineering database and code generator for TIA Portal projects">
+<meta name="title-it" content="GearStudio · Database di ingegneria e generatore di codice per progetti TIA Portal">
+<meta name="description" content="GearStudio keeps the whole plant in one structured project database and generates PLC data blocks, configurable SCL function blocks, HMI tags and alarms, then imports them into TIA Portal. Optional team server you host yourself.">
+<meta name="theme-color" content="#0a1120">
+<meta property="og:type" content="website">
+<meta property="og:title" content="GearStudio · Engineering database and code generator for TIA Portal projects">
+<meta property="og:description" content="One project database for equipment, I/O, hardware, alarms and recipes. Generated SCL and data blocks, imported into TIA Portal. Team server on your own network.">
+<meta property="og:image" content="assets/img/gs-mark-512.png">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/img/favicon-192.png">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="stylesheet" href="assets/css/site.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "GearStudio",
+  "applicationCategory": "EngineeringApplication",
+  "operatingSystem": "Windows 10, Windows 11 (64-bit)",
+  "softwareVersion": "2.2.2",
+  "downloadUrl": "https://github.com/leo25122/GearStudio/releases/latest",
+  "description": "Engineering database and code generator for Siemens TIA Portal projects: equipment, I/O marshalling, hardware, alarms, recipes, configurable SCL blocks, HMI exports and a self-hosted team server."
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main"><span data-en>Skip to content</span><span data-it>Vai al contenuto</span></a>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="GearStudio home"><img src="assets/img/gs-mark-96.png" alt="" width="34" height="34"><b>Gear<span class="brand-studio">Studio</span></b></a>
+    <button class="menu-btn" aria-expanded="false" aria-controls="nav">MENU</button>
+    <nav class="nav" id="nav">
+      <a href="#modules"><span data-en>Modules</span><span data-it>Moduli</span></a>
+      <a href="#output"><span data-en>Generated code</span><span data-it>Codice generato</span></a>
+      <a href="#server">ArsenalStudio</a>
+      <a href="#licensing"><span data-en>Licensing</span><span data-it>Licenze</span></a>
+      <a href="#download">Download</a>
+      <a href="datasheet.html"><span data-en>Datasheet</span><span data-it>Scheda tecnica</span></a>
+      <a href="#contact"><span data-en>Contact</span><span data-it>Contatti</span></a>
+    </nav>
+    <div class="lang" role="group" aria-label="Language / Lingua">
+      <button type="button" data-lang-btn="en" aria-pressed="true">EN</button>
+      <button type="button" data-lang-btn="it" aria-pressed="false">IT</button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ── HERO ─────────────────────────────────────────────────────────────── -->
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <div class="eyebrow"><span data-en>Engineering software for Siemens TIA Portal projects</span><span data-it>Software di ingegneria per progetti Siemens TIA Portal</span></div>
+      <h1 data-en>Describe the plant once. <em>Generate the rest.</em></h1>
+      <h1 data-it>Descrivi l'impianto una volta. <em>Il resto lo genera GearStudio.</em></h1>
+      <p class="lead" data-en>GearStudio keeps equipment, I/O, hardware, alarms and recipes in one structured project database and turns it into PLC data blocks, configurable SCL function blocks and HMI tag and alarm lists — then imports them into TIA Portal for you.</p>
+      <p class="lead" data-it>GearStudio raccoglie apparecchiature, I/O, hardware, allarmi e ricette in un unico database di progetto strutturato e li trasforma in DB PLC, blocchi funzione SCL configurabili e liste di tag e allarmi HMI, che poi importa per te in TIA Portal.</p>
+      <div class="cta-row">
+        <a class="btn primary" href="https://github.com/leo25122/GearStudio/releases/download/v2.2.2/GearStudio_Setup_v2.2.2_beta.exe" data-download><span data-en>Download the setup</span><span data-it>Scarica il setup</span></a>
+        <a class="btn ghost" href="#contact"><span data-en>Request a demo</span><span data-it>Richiedi una demo</span></a>
+        <a class="btn ghost" href="datasheet.html"><span data-en>Read the datasheet</span><span data-it>Leggi la scheda tecnica</span></a>
+      </div>
+      <p class="hero-note" data-en>Windows desktop application · works offline · optional team server on your own network</p>
+      <p class="hero-note" data-it>Applicazione desktop per Windows · funziona offline · server di team opzionale sulla tua rete</p>
+    </div>
+
+    <figure class="code-card" style="margin:0" aria-label="Excerpt of a block generated by GearStudio">
+      <div class="code-bar"><i></i><i></i><i></i><span>FB_Ramp.scl</span><span class="tag" data-en>real GearStudio output · excerpt</span><span class="tag" data-it>output reale di GearStudio · estratto</span></div>
+<pre class="scl"><span class="c">//======================================================================
+// FB_Ramp — generated by GearStudio (Functions library).
+// Ramp / S-curve generator with hold, quick-stop, external tracking and target-reached.
+// Disabled options are PHYSICALLY REMOVED from this block — import only
+// what you need. Re-generate from GearStudio to change the option set.
+//
+// Standard-side only — NOT safety-related (IEC 61508 / ISO 13849).
+//======================================================================</span>
+<span class="k">FUNCTION_BLOCK</span> <span class="s">"FB_Ramp"</span>
+{ S7_Optimized_Access := <span class="s">'TRUE'</span> }
+<span class="k">VAR_INPUT</span>
+    TARGET     : <span class="t">LReal</span> := 0.0;   <span class="c">// desired end value (setpoint)</span>
+    UP_RATE    : <span class="t">LReal</span> := 1.0;   <span class="c">// units/s while increasing</span>
+    DOWN_RATE  : <span class="t">LReal</span> := 1.0;   <span class="c">// units/s while decreasing</span>
+    ZERO_DWELL : <span class="t">LReal</span> := 0.0;   <span class="c">// dwell at zero before reversing (s)</span>
+    QSTOP      : <span class="t">Bool</span> := FALSE;  <span class="c">// TRUE = fast ramp to the safe target</span>
+    <span class="c">// …</span>
+<span class="k">END_VAR</span>
+<span class="k">VAR_OUTPUT</span>
+    OUT        : <span class="t">LReal</span>;   <span class="c">// ramped output (moves toward TARGET)</span>
+    STOP_TIME  : <span class="t">LReal</span>;   <span class="c">// predicted time to bring OUT to 0 at the decel rate (s)</span>
+    STOP_DIST  : <span class="t">LReal</span>;   <span class="c">// predicted travel (Σ OUT·dt) until OUT reaches 0</span>
+    Status     : <span class="t">Word</span>;    <span class="c">// FBS-1 standard status word</span>
+    <span class="c">// …</span>
+<span class="k">END_VAR</span></pre>
+      <div class="opt-chips" aria-label="Options">
+        <span class="chip">SEP_RATES</span><span class="chip">SCURVE</span><span class="chip">SCURVE_JERK</span><span class="chip">ZERO_CROSS</span><span class="chip">HOLD</span><span class="chip">QUICKSTOP</span><span class="chip">TRACK</span><span class="chip">STOP_PREDICT</span><span class="chip off">ACC_MEAS</span><span class="chip off">DEC_MEAS</span>
+      </div>
+    </figure>
+  </div>
+</section>
+
+<!-- ── FACTS ────────────────────────────────────────────────────────────── -->
+<section class="facts" aria-label="Key figures">
+  <div class="wrap">
+    <div class="fact"><b>15</b><span data-en>equipment categories</span><span data-it>categorie di apparecchiature</span></div>
+    <div class="fact"><b>22</b><span data-en>configurable PLC blocks</span><span data-it>blocchi PLC configurabili</span></div>
+    <div class="fact"><b>6</b><span data-en>PLC and HMI export formats</span><span data-it>formati di export PLC e HMI</span></div>
+    <div class="fact"><b>2</b><span data-en>PLC families: S7-1500, S7-1200</span><span data-it>famiglie di PLC: S7-1500, S7-1200</span></div>
+    <div class="fact"><b>4</b><span data-en>HMI platforms for tag and alarm lists</span><span data-it>piattaforme HMI per tag e allarmi</span></div>
+    <div class="fact"><b>0</b><span data-en>cloud services required</span><span data-it>servizi cloud necessari</span></div>
+  </div>
+</section>
+
+<!-- ── MODULES ──────────────────────────────────────────────────────────── -->
+<section id="modules">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow"><span data-en>Modules</span><span data-it>Moduli</span></div>
+      <h2 data-en>One project database for everything that ends up in the PLC</h2>
+      <h2 data-it>Un unico database di progetto per tutto quello che finisce nel PLC</h2>
+      <p class="lead" data-en>A project (job) holds any number of PLCs and HMI stations. Each module edits one part of the plant in grids built for list work — fill down, number series, paste from Excel, undo — and feeds the same generators.</p>
+      <p class="lead" data-it>Un progetto (commessa) contiene quanti PLC e stazioni HMI servono. Ogni modulo gestisce una parte dell'impianto in griglie pensate per lavorare sugli elenchi — riempimento, serie numeriche, incolla da Excel, annulla — e alimenta gli stessi generatori.</p>
+    </div>
+
+    <div class="modules">
+      <article class="module">
+        <div class="num">01</div>
+        <h3 data-en>Equipment</h3><h3 data-it>Apparecchiature</h3>
+        <p data-en>Fifteen categories, from motors and drives to burners, encoders and safety gates.</p>
+        <p data-it>Quindici categorie, dai motori e azionamenti ai bruciatori, encoder e porte di sicurezza.</p>
+        <ul data-en><li>Structured PLC data per node (DB, offset, symbols)</li><li>Starter types and command logic</li><li>Bilingual HMI labels</li></ul>
+        <ul data-it><li>Dati PLC strutturati per nodo (DB, offset, simboli)</li><li>Tipi di avviamento e logica di comando</li><li>Etichette HMI in due lingue</li></ul>
+      </article>
+      <article class="module">
+        <div class="num">02</div>
+        <h3 data-en>Conditions &amp; alarms</h3><h3 data-it>Condizioni e allarmi</h3>
+        <p data-en>Condition, warning and alarm words for every node, with texts in two languages.</p>
+        <p data-it>Word di condizioni, avvisi e allarmi per ogni nodo, con testi in due lingue.</p>
+        <ul data-en><li>Bit-exact word / bit mapping</li><li>HMI alarm lists generated from the same source</li><li>Bilingual dictionary export / import</li></ul>
+        <ul data-it><li>Mappatura word / bit esatta</li><li>Liste allarmi HMI generate dalla stessa fonte</li><li>Export / import del dizionario bilingue</li></ul>
+      </article>
+      <article class="module">
+        <div class="num">03</div>
+        <h3 data-en>Marshalling I/O</h3><h3 data-it>Marshalling I/O</h3>
+        <p data-en>DI, DO, AI and AO assigned to equipment, with the full analog processing chain.</p>
+        <p data-it>DI, DO, AI e AO assegnati alle apparecchiature, con l'intera catena di elaborazione analogica.</p>
+        <ul data-en><li>Force DB for HMI-based forcing during commissioning</li><li>Generated WinCC Unified marshalling screen</li><li>Excel signal list for documentation</li></ul>
+        <ul data-it><li>Force DB per forzare gli I/O da HMI in messa in servizio</li><li>Pagina di marshalling WinCC Unified generata</li><li>Lista segnali Excel per la documentazione</li></ul>
+      </article>
+      <article class="module">
+        <div class="num">04</div>
+        <h3 data-en>Hardware configuration</h3><h3 data-it>Configurazione hardware</h3>
+        <p data-en>Stations and modules built in a device view, from a module catalog.</p>
+        <p data-it>Stazioni e moduli costruiti in una vista dispositivi, partendo da un catalogo moduli.</p>
+        <ul data-en><li>S7-1500 and ET 200SP catalog</li><li>Excel round trip of the whole configuration</li><li>AutomationML (AML) file for the TIA Portal import</li></ul>
+        <ul data-it><li>Catalogo S7-1500 ed ET 200SP</li><li>Andata e ritorno Excel dell'intera configurazione</li><li>File AutomationML (AML) per l'import in TIA Portal</li></ul>
+      </article>
+      <article class="module">
+        <div class="num">05</div>
+        <h3 data-en>Safe I/O registry</h3><h3 data-it>Registro Safe I/O</h3>
+        <p data-en>The fail-safe periphery documented in one place, with diagnostics read on the standard side.</p>
+        <p data-it>La periferia fail-safe documentata in un unico posto, con la diagnostica letta lato standard.</p>
+        <ul data-en><li>F-channel grid and diagnostic decoding</li><li>Generated HMI diagnostic page</li><li>No F-logic is ever authored</li></ul>
+        <ul data-it><li>Griglia dei canali F e decodifica della diagnostica</li><li>Pagina HMI di diagnostica generata</li><li>Nessuna logica F viene mai scritta</li></ul>
+      </article>
+      <article class="module">
+        <div class="num">06</div>
+        <h3 data-en>Function library</h3><h3 data-it>Libreria funzioni</h3>
+        <p data-en>22 FB/FC blocks for control, signal, field devices and diagnostics, generated with exactly the options you choose.</p>
+        <p data-it>22 blocchi FB/FC per regolazione, segnali, dispositivi di campo e diagnostica, generati con esattamente le opzioni scelte.</p>
+        <ul data-en><li>PID, ramp / S-curve, filter, totalizer</li><li>Motor and valve managers</li><li>Every option documented with its theory</li></ul>
+        <ul data-it><li>PID, rampa / curva a S, filtro, totalizzatore</li><li>Gestori motore e valvola</li><li>Ogni opzione documentata con la sua teoria</li></ul>
+      </article>
+      <article class="module">
+        <div class="num">07</div>
+        <h3 data-en>Line tracking</h3><h3 data-it>Inseguimento di linea</h3>
+        <p data-en>Product tracking along a line, from position sources to conditions and actions.</p>
+        <p data-it>Inseguimento del prodotto lungo una linea, dalle sorgenti di posizione a condizioni e azioni.</p>
+        <ul data-en><li>Condition and action catalogs</li><li>Error codes and bit / word reference</li><li>Simulation mode and KPIs</li></ul>
+        <ul data-it><li>Cataloghi di condizioni e azioni</li><li>Codici di errore e riferimento bit / word</li><li>Modalità simulazione e KPI</li></ul>
+      </article>
+      <article class="module">
+        <div class="num">08</div>
+        <h3 data-en>Recipes</h3><h3 data-it>Ricette</h3>
+        <p data-en>Recipe structures sized against the limits of the target CPU.</p>
+        <p data-it>Strutture di ricetta dimensionate sui limiti della CPU di destinazione.</p>
+        <ul data-en><li>Typed fields with scaling</li><li>Transfer integrity checks</li><li>Diagnostics for the operator</li></ul>
+        <ul data-it><li>Campi tipizzati con scalatura</li><li>Controlli di integrità del trasferimento</li><li>Diagnostica per l'operatore</li></ul>
+      </article>
+      <article class="module">
+        <div class="num">09</div>
+        <h3 data-en>Exports &amp; documentation</h3><h3 data-it>Export e documentazione</h3>
+        <p data-en>Everything the generators produce, as files you can keep, review and version.</p>
+        <p data-it>Tutto ciò che producono i generatori, come file da conservare, revisionare e versionare.</p>
+        <ul data-en><li>PLC DB, supervisory DB, HMI tags and alarms</li><li>WinCC Classic and Unified, Ignition, iFIX</li><li>Excel and CSV lists</li></ul>
+        <ul data-it><li>DB PLC, DB di supervisione, tag e allarmi HMI</li><li>WinCC Classic e Unified, Ignition, iFIX</li><li>Liste Excel e CSV</li></ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ── GENERATED CODE ───────────────────────────────────────────────────── -->
+<section id="output" class="dark">
+  <div class="wrap split wide-left">
+    <div>
+      <div class="eyebrow"><span data-en>Generated code</span><span data-it>Codice generato</span></div>
+      <h2 data-en>Code you would have written yourself — on a good day</h2>
+      <h2 data-it>Il codice che avresti scritto tu — in una buona giornata</h2>
+      <p class="lead" data-en>Each block is generated from the options you tick. What you did not ask for is not there: no dead branches, no unused parameters to explain at the acceptance test.</p>
+      <p class="lead" data-it>Ogni blocco viene generato a partire dalle opzioni spuntate. Quello che non hai chiesto non c'è: niente rami morti, niente parametri inutilizzati da spiegare al collaudo.</p>
+      <ul class="checks" data-en>
+        <li><b>Commented line by line</b> — every parameter says what it is and in which unit.</li>
+        <li><b>One status convention</b> — the FBS-1 status word, error bit and error ID on every block.</li>
+        <li><b>Real cycle time</b> — time-based blocks measure their own interval instead of assuming the OB period.</li>
+        <li><b>Checked before release</b> — every option of every block is covered by automated checks and reference simulations that must pass before an installer is built.</li>
+      </ul>
+      <ul class="checks" data-it>
+        <li><b>Commentato riga per riga</b> — ogni parametro dice cos'è e in quale unità.</li>
+        <li><b>Un'unica convenzione di stato</b> — status word FBS-1, bit di errore e codice errore su ogni blocco.</li>
+        <li><b>Tempo di ciclo reale</b> — i blocchi a tempo misurano il proprio intervallo invece di presumere il periodo dell'OB.</li>
+        <li><b>Verificato prima del rilascio</b> — ogni opzione di ogni blocco è coperta da controlli automatici e simulazioni di riferimento che devono passare prima di creare un setup.</li>
+      </ul>
+    </div>
+    <div>
+      <h3 style="color:#fff" data-en>What lands in TIA Portal</h3>
+      <h3 style="color:#fff" data-it>Cosa arriva in TIA Portal</h3>
+      <ul class="checks" data-en>
+        <li>SCL function blocks and functions from the library</li>
+        <li>Data block sources for equipment, marshalling and Force DB</li>
+        <li>PLC tag tables (SimaticML XML)</li>
+        <li>Hardware configuration (AutomationML)</li>
+        <li>A WinCC Unified marshalling screen, built by GearStudio</li>
+        <li>A compile report with errors and warnings</li>
+      </ul>
+      <ul class="checks" data-it>
+        <li>Blocchi funzione e funzioni SCL dalla libreria</li>
+        <li>Sorgenti dei DB di apparecchiature, marshalling e Force DB</li>
+        <li>Tabelle dei tag PLC (SimaticML XML)</li>
+        <li>Configurazione hardware (AutomationML)</li>
+        <li>Una pagina di marshalling WinCC Unified, costruita da GearStudio</li>
+        <li>Un report di compilazione con errori e avvisi</li>
+      </ul>
+      <p class="muted" style="margin-top:16px;font-size:.93rem" data-en>GearStudio drives TIA Portal through the Openness interface on the same PC. When TIA Portal runs elsewhere, the same content is exported as files to import there.</p>
+      <p class="muted" style="margin-top:16px;font-size:.93rem" data-it>GearStudio comanda TIA Portal tramite l'interfaccia Openness sullo stesso PC. Quando TIA Portal gira altrove, lo stesso contenuto viene esportato come file da importare lì.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ── WORKFLOW ─────────────────────────────────────────────────────────── -->
+<section class="alt">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow"><span data-en>Workflow</span><span data-it>Flusso di lavoro</span></div>
+      <h2 data-en>From the I/O list to a compiled PLC</h2>
+      <h2 data-it>Dalla lista I/O al PLC compilato</h2>
+    </div>
+    <div class="steps">
+      <div class="step"><h3 data-en>Define</h3><h3 data-it>Definisci</h3>
+        <p data-en>Create the job with its PLCs and HMIs. Fill the categories by hand or paste the lists you already have in Excel.</p>
+        <p data-it>Crea la commessa con i suoi PLC e HMI. Compila le categorie a mano o incolla le liste che hai già in Excel.</p></div>
+      <div class="step"><h3 data-en>Generate</h3><h3 data-it>Genera</h3>
+        <p data-en>GearStudio builds the I/O list, the data blocks, the library blocks and the HMI tag and alarm lists from the same data.</p>
+        <p data-it>GearStudio costruisce la lista I/O, i DB, i blocchi della libreria e le liste di tag e allarmi HMI dagli stessi dati.</p></div>
+      <div class="step"><h3 data-en>Import</h3><h3 data-it>Importa</h3>
+        <p data-en>Push into the open TIA Portal project and compile — or hand over the exported files.</p>
+        <p data-it>Importa nel progetto TIA Portal aperto e compila — oppure consegna i file esportati.</p></div>
+      <div class="step"><h3 data-en>Share</h3><h3 data-it>Condividi</h3>
+        <p data-en>Check in to ArsenalStudio. Colleagues see what changed and who is editing which part.</p>
+        <p data-it>Fai il Check-In su ArsenalStudio. I colleghi vedono cosa è cambiato e chi sta modificando quale parte.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ── ARSENALSTUDIO SERVER ───────────────────────────────────────────────────── -->
+<section id="server">
+  <div class="wrap split">
+    <div>
+      <div class="eyebrow">ArsenalStudio</div>
+      <h2 data-en>A team server that runs on your network, not ours</h2>
+      <h2 data-it>Un server di team che gira sulla tua rete, non sulla nostra</h2>
+      <p class="lead" data-en>GearStudio works fully on its own. When a team shares projects, ArsenalStudio keeps the central copy — installed where you decide: a Linux machine, a virtual machine, a Windows PC or a Raspberry Pi in the office.</p>
+      <p class="lead" data-it>GearStudio funziona completamente da solo. Quando un team condivide i progetti, ArsenalStudio conserva la copia centrale — installato dove decidi tu: una macchina Linux, una macchina virtuale, un PC Windows o un Raspberry Pi in ufficio.</p>
+      <ul class="checks" data-en>
+        <li><b>Local first</b> — engineers work on their own copy and decide when to check in or refresh.</li>
+        <li><b>Node locks</b> — GearStudio shows who is editing which part, before two people change the same list.</li>
+        <li><b>Workspaces</b> — separate companies or departments on one server, each behind its own password.</li>
+        <li><b>Recycle bin, audit log, automatic backups</b> — nothing disappears without a trace.</li>
+        <li><b>Web administration</b> — users and roles, devices, sessions, backups and data explorers in the browser.</li>
+      </ul>
+      <ul class="checks" data-it>
+        <li><b>Prima il locale</b> — ogni ingegnere lavora sulla propria copia e decide quando fare Check-In o aggiornare.</li>
+        <li><b>Lock dei nodi</b> — GearStudio mostra chi sta modificando quale parte, prima che due persone cambino la stessa lista.</li>
+        <li><b>Workspace</b> — aziende o reparti separati sullo stesso server, ognuno protetto dalla propria password.</li>
+        <li><b>Cestino, registro attività, backup automatici</b> — niente sparisce senza lasciare traccia.</li>
+        <li><b>Amministrazione web</b> — utenti e ruoli, dispositivi, sessioni, backup ed esploratori dei dati nel browser.</li>
+      </ul>
+    </div>
+    <div class="diagram" aria-label="Architecture diagram">
+      <svg viewBox="0 0 520 400" role="img" aria-labelledby="arch-t">
+        <title id="arch-t">GearStudio clients, ArsenalStudio and the web administration on the customer's network</title>
+        <defs>
+          <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1fc8e3"/></marker>
+        </defs>
+        <rect x="8" y="8" width="504" height="384" rx="6" fill="none" stroke="rgba(148,178,214,.25)" stroke-dasharray="4 5"/>
+        <text x="22" y="32" fill="#9aaccb" font-size="12" font-family="Consolas, monospace" data-en>YOUR NETWORK  ·  LAN / VPN</text>
+        <text x="22" y="32" fill="#9aaccb" font-size="12" font-family="Consolas, monospace" data-it>LA TUA RETE  ·  LAN / VPN</text>
+        <g font-size="13" fill="#e4ecf7">
+          <rect x="28" y="62" width="150" height="54" rx="4" fill="#16233b" stroke="#2a3a55"/>
+          <text x="44" y="85" font-weight="600">GearStudio</text>
+          <text x="44" y="104" fill="#9aaccb" font-size="11.5" data-en>engineer PC · offline-capable</text>
+          <text x="44" y="104" fill="#9aaccb" font-size="11.5" data-it>PC ingegnere · anche offline</text>
+          <rect x="28" y="172" width="150" height="54" rx="4" fill="#16233b" stroke="#2a3a55"/>
+          <text x="44" y="195" font-weight="600">GearStudio</text>
+          <text x="44" y="214" fill="#9aaccb" font-size="11.5" data-en>engineer PC · offline-capable</text>
+          <text x="44" y="214" fill="#9aaccb" font-size="11.5" data-it>PC ingegnere · anche offline</text>
+          <rect x="28" y="282" width="150" height="54" rx="4" fill="#16233b" stroke="#2a3a55"/>
+          <text x="44" y="305" font-weight="600">TIA Portal</text>
+          <text x="44" y="324" fill="#9aaccb" font-size="11.5" data-en>Openness, same PC as GearStudio</text>
+          <text x="44" y="324" fill="#9aaccb" font-size="11.5" data-it>Openness, stesso PC di GearStudio</text>
+
+          <rect x="300" y="120" width="190" height="112" rx="5" fill="#0b2330" stroke="#1fc8e3"/>
+          <text x="318" y="148" font-weight="600" fill="#ffffff">ArsenalStudio</text>
+          <text x="318" y="170" fill="#9fe6f3" font-size="11.5">Linux · Windows · ARM64</text>
+          <text x="318" y="190" fill="#9aaccb" font-size="11.5" data-en>SQLite · backups · audit</text>
+          <text x="318" y="190" fill="#9aaccb" font-size="11.5" data-it>SQLite · backup · registro</text>
+          <text x="318" y="210" fill="#9aaccb" font-size="11.5" data-en>workspaces · locks · bin</text>
+          <text x="318" y="210" fill="#9aaccb" font-size="11.5" data-it>workspace · lock · cestino</text>
+
+          <rect x="320" y="300" width="150" height="46" rx="4" fill="#16233b" stroke="#2a3a55"/>
+          <text x="336" y="321" font-weight="600" data-en>Browser</text>
+          <text x="336" y="321" font-weight="600" data-it>Browser</text>
+          <text x="336" y="337" fill="#9aaccb" font-size="11.5" data-en>web administration</text>
+          <text x="336" y="337" fill="#9aaccb" font-size="11.5" data-it>amministrazione web</text>
+        </g>
+        <g stroke="#1fc8e3" stroke-width="1.6" fill="none">
+          <path d="M178 89 C 240 89, 250 150, 298 158" marker-end="url(#ar)" marker-start="url(#ar)"/>
+          <path d="M178 199 C 240 199, 250 190, 298 190" marker-end="url(#ar)" marker-start="url(#ar)"/>
+          <path d="M103 228 L103 280" marker-end="url(#ar)" stroke-dasharray="4 4"/>
+          <path d="M395 234 L395 298" marker-start="url(#ar)"/>
+        </g>
+        <text x="196" y="132" fill="#9fe6f3" font-size="11" font-family="Consolas, monospace">REST + SignalR</text>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- ── SAFETY ───────────────────────────────────────────────────────────── -->
+<section class="band" aria-labelledby="safety-h">
+  <div class="wrap">
+    <svg class="sign" viewBox="0 0 54 54" aria-hidden="true"><path d="M27 4 L51 48 H3 Z" fill="none" stroke="#f2a93b" stroke-width="3" stroke-linejoin="round"/><rect x="25.2" y="19" width="3.6" height="16" rx="1.5" fill="#f2a93b"/><circle cx="27" cy="40.5" r="2.2" fill="#f2a93b"/></svg>
+    <div>
+      <h2 id="safety-h" data-en>Functional safety stays with you</h2>
+      <h2 data-it>La sicurezza funzionale resta a te</h2>
+      <p data-en>GearStudio does not generate, modify or import safety logic. Everything it produces belongs to the standard program and is not safety-related within the meaning of IEC 61508, IEC 62061 or ISO 13849. The F-program stays entirely in TIA Portal under the responsibility of its designer, and every generated block must be reviewed and validated before commissioning.</p>
+      <p data-it>GearStudio non genera, non modifica e non importa logica di sicurezza. Tutto ciò che produce appartiene al programma standard e non è safety-related ai sensi di IEC 61508, IEC 62061 o ISO 13849. Il programma F resta interamente in TIA Portal sotto la responsabilità del suo progettista, e ogni blocco generato va verificato e validato prima della messa in servizio.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ── LICENSING ────────────────────────────────────────────────────────── -->
+<section id="licensing" class="alt">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow"><span data-en>Licensing</span><span data-it>Licenze</span></div>
+      <h2 data-en>A licence per workstation, activated without an account</h2>
+      <h2 data-it>Una licenza per postazione, attivata senza account</h2>
+      <p class="lead" data-en>Each licence is a signed file bound to one PC. No subscription portal, no login: import the file and GearStudio opens. For professional users only.</p>
+      <p class="lead" data-it>Ogni licenza è un file firmato legato a un PC. Nessun portale in abbonamento, nessun login: importi il file e GearStudio si apre. Riservato a utenti professionali.</p>
+    </div>
+    <div class="plans">
+      <div class="plan">
+        <h3 data-en>Evaluation</h3><h3 data-it>Valutazione</h3>
+        <div class="sub" data-en>14 days, full functionality</div><div class="sub" data-it>14 giorni, funzioni complete</div>
+        <ul data-en><li>Every module and generator</li><li>Connection to an ArsenalStudio</li><li>Help and quick start included</li></ul>
+        <ul data-it><li>Tutti i moduli e i generatori</li><li>Collegamento a un ArsenalStudio</li><li>Guida e quick start inclusi</li></ul>
+        <a class="btn line" href="#contact"><span data-en>Ask for a trial</span><span data-it>Chiedi una prova</span></a>
+      </div>
+      <div class="plan feature">
+        <h3 data-en>Annual</h3><h3 data-it>Annuale</h3>
+        <div class="sub" data-en>12 months per workstation</div><div class="sub" data-it>12 mesi per postazione</div>
+        <ul data-en><li>All updates released during the term</li><li>Licence moved on hardware replacement</li><li>Support by email</li></ul>
+        <ul data-it><li>Tutti gli aggiornamenti usciti nel periodo</li><li>Licenza trasferita in caso di cambio hardware</li><li>Assistenza via email</li></ul>
+        <a class="btn primary" href="#contact"><span data-en>Request a quote</span><span data-it>Richiedi un'offerta</span></a>
+      </div>
+      <div class="plan">
+        <h3 data-en>Perpetual</h3><h3 data-it>Perpetua</h3>
+        <div class="sub" data-en>one-off, per workstation</div><div class="sub" data-it>una tantum, per postazione</div>
+        <ul data-en><li>The licensed version, without expiry</li><li>Licence moved on hardware replacement</li><li>Update and support plans on request</li></ul>
+        <ul data-it><li>La versione licenziata, senza scadenza</li><li>Licenza trasferita in caso di cambio hardware</li><li>Piani di aggiornamento e assistenza su richiesta</li></ul>
+        <a class="btn line" href="#contact"><span data-en>Request a quote</span><span data-it>Richiedi un'offerta</span></a>
+      </div>
+    </div>
+    <p style="margin-top:22px;color:var(--muted);font-size:.93rem" data-en>Prices and team packages, including ArsenalStudio, on request. Licence terms: <a href="terms.html">summary of the licence conditions</a>.</p>
+    <p style="margin-top:22px;color:var(--muted);font-size:.93rem" data-it>Prezzi e pacchetti per team, ArsenalStudio compreso, su richiesta. Condizioni: <a href="terms.html">sintesi delle condizioni di licenza</a>.</p>
+  </div>
+</section>
+
+<!-- ── DOWNLOAD ─────────────────────────────────────────────────────────── -->
+<section id="download">
+  <div class="wrap split wide-left">
+    <div>
+      <div class="eyebrow"><span data-en>Download</span><span data-it>Download</span></div>
+      <h2 data-en>Install GearStudio on your PC</h2>
+      <h2 data-it>Installa GearStudio sul tuo PC</h2>
+      <p class="lead" data-en>The setup is free to download. On first start GearStudio shows the machine code of your PC: send it to us and you will receive a 14-day evaluation licence.</p>
+      <p class="lead" data-it>Il setup si scarica gratis. Al primo avvio GearStudio mostra il codice macchina del tuo PC: mandacelo e riceverai una licenza di valutazione di 14 giorni.</p>
+      <ul class="checks">
+        <li data-en><b>Coming from Forge?</b> The setup replaces it, copies your projects to GearStudio and keeps your licence valid.</li>
+        <li data-it><b>Hai Forge?</b> Il setup lo sostituisce, copia i tuoi progetti in GearStudio e la licenza resta valida.</li>
+        <li data-en><b>Checked before it changes anything:</b> the setup verifies itself and every file first. If the download is damaged or GearStudio is still open, it stops and your PC stays exactly as it was.</li>
+        <li data-it><b>Verificato prima di modificare qualsiasi cosa:</b> il setup controlla se stesso e ogni file. Se il download è danneggiato o GearStudio è ancora aperto si ferma, e il PC resta esattamente com'era.</li>
+        <li data-en><b>Direct import into TIA Portal:</b> the first time, TIA Portal asks to authorise <span class="mono">GearStudio.TiaWorker.exe</span> — answer “Yes to all”.</li>
+        <li data-it><b>Import diretto in TIA Portal:</b> la prima volta TIA Portal chiede di autorizzare <span class="mono">GearStudio.TiaWorker.exe</span> — rispondi “Sì a tutti”.</li>
+      </ul>
+    </div>
+    <div class="dl-card">
+      <div class="dl-name"><img src="assets/img/gs-mark-96.png" alt="" width="40" height="40"><div><b>GearStudio <span data-gs-version>2.2.2</span></b><span>Beta · Windows 10 / 11 (64-bit)</span></div></div>
+      <a class="btn primary dl-btn" href="https://github.com/leo25122/GearStudio/releases/download/v2.2.2/GearStudio_Setup_v2.2.2_beta.exe" data-download><span data-en>Download the setup</span><span data-it>Scarica il setup</span></a>
+      <dl class="dl-meta">
+        <dt data-en>File</dt><dt data-it>File</dt><dd class="mono">GearStudio_Setup_v2.2.2_beta.exe</dd>
+        <dt data-en>Size</dt><dt data-it>Dimensione</dt><dd><span data-en>about 69 MB, .NET runtime included</span><span data-it>circa 69 MB, runtime .NET incluso</span></dd>
+      </dl>
+      <p class="dl-small" data-en>Run the setup as administrator. It is not code-signed yet, so Windows may show a SmartScreen warning: the SHA-256 checksum of every setup is in the <a href="https://github.com/leo25122/GearStudio/releases/latest" rel="noopener">release notes</a>.</p>
+      <p class="dl-small" data-it>Esegui il setup come amministratore. Non è ancora firmato digitalmente, quindi Windows può mostrare un avviso SmartScreen: il checksum SHA-256 di ogni setup è nelle <a href="https://github.com/leo25122/GearStudio/releases/latest" rel="noopener">note di rilascio</a>.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ── CONTACT ──────────────────────────────────────────────────────────── -->
+<section id="contact" class="dark">
+  <div class="wrap contact">
+    <div>
+      <div class="eyebrow"><span data-en>Contact</span><span data-it>Contatti</span></div>
+      <h2 data-en>See GearStudio on one of your own projects</h2>
+      <h2 data-it>Guarda GearStudio su uno dei tuoi progetti</h2>
+      <p class="lead" data-en>Write a few lines about the plants you build — PLC family, HMI platform, team size. You will get an evaluation licence and a short online walkthrough.</p>
+      <p class="lead" data-it>Scrivi due righe sugli impianti che realizzi — famiglia di PLC, piattaforma HMI, dimensione del team. Riceverai una licenza di valutazione e una breve presentazione online.</p>
+    </div>
+    <div class="box">
+      <dl>
+        <dt>Email</dt><dd><a href="mailto:leonardodogariu2512@gmail.com">leonardodogariu2512@gmail.com</a></dd>
+        <dt data-en>Developer</dt><dt data-it>Sviluppatore</dt><dd>Leonardo Dogariu</dd>
+        <dt data-en>Languages</dt><dt data-it>Lingue</dt><dd>English · Italiano</dd>
+      </dl>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <a class="brand" href="index.html" style="margin-bottom:10px"><img src="assets/img/gs-mark-96.png" alt="" width="28" height="28"><b style="font-size:1.2rem">Gear<span class="brand-studio">Studio</span></b></a>
+        <span data-en>Engineering database and code generator for TIA Portal projects.</span>
+        <span data-it>Database di ingegneria e generatore di codice per progetti TIA Portal.</span>
+      </div>
+      <div>
+        <h4><span data-en>Product</span><span data-it>Prodotto</span></h4>
+        <a href="#modules"><span data-en>Modules</span><span data-it>Moduli</span></a>
+        <a href="datasheet.html"><span data-en>Datasheet</span><span data-it>Scheda tecnica</span></a>
+        <a href="#server">ArsenalStudio</a>
+        <a href="#download">Download</a>
+        <a href="security.html"><span data-en>Security &amp; vulnerabilities</span><span data-it>Sicurezza e vulnerabilità</span></a>
+      </div>
+      <div>
+        <h4><span data-en>Legal</span><span data-it>Note legali</span></h4>
+        <a href="legal.html"><span data-en>Legal notice</span><span data-it>Note legali</span></a>
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html"><span data-en>Licence conditions</span><span data-it>Condizioni di licenza</span></a>
+        <a href="third-party.html"><span data-en>Third-party software</span><span data-it>Software di terze parti</span></a>
+      </div>
+    </div>
+    <div class="legal-line">
+      <span data-en>© 2025–<span data-year>2026</span> Leonardo Dogariu. Siemens, SIMATIC, STEP 7, TIA Portal and WinCC are trademarks of Siemens AG. Ignition, iFIX and the other product names are trademarks of their respective owners. GearStudio is an independent product and is not affiliated with, endorsed or sponsored by any of them.</span>
+      <span data-it>© 2025–<span data-year>2026</span> Leonardo Dogariu. Siemens, SIMATIC, STEP 7, TIA Portal e WinCC sono marchi di Siemens AG. Ignition, iFIX e gli altri nomi di prodotto sono marchi dei rispettivi titolari. GearStudio è un prodotto indipendente, non affiliato, approvato o sponsorizzato da nessuno di essi.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/site.js"></script>
+</body>
+</html>

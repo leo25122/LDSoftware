@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ldsoftware-jade.vercel.app/gearstudio/sitemap.xml

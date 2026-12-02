@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GearStudio · Technical datasheet</title>
+<meta name="title-en" content="GearStudio · Technical datasheet">
+<meta name="title-it" content="GearStudio · Scheda tecnica">
+<meta name="description" content="GearStudio technical datasheet: system requirements, engineering scope, modules, the 22-block function library, generated files, ArsenalStudio, security, data handling and limits.">
+<meta name="theme-color" content="#0a1120">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+<a class="skip" href="#main"><span data-en>Skip to content</span><span data-it>Vai al contenuto</span></a>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="GearStudio home"><img src="assets/img/gs-mark-96.png" alt="" width="34" height="34"><b>Gear<span class="brand-studio">Studio</span></b></a>
+    <button class="menu-btn" aria-expanded="false" aria-controls="nav">MENU</button>
+    <nav class="nav" id="nav">
+      <a href="index.html#modules"><span data-en>Modules</span><span data-it>Moduli</span></a>
+      <a href="index.html#server">ArsenalStudio</a>
+      <a href="index.html#licensing"><span data-en>Licensing</span><span data-it>Licenze</span></a>
+      <a href="datasheet.html" aria-current="page"><span data-en>Datasheet</span><span data-it>Scheda tecnica</span></a>
+      <a href="index.html#contact"><span data-en>Contact</span><span data-it>Contatti</span></a>
+    </nav>
+    <div class="lang" role="group" aria-label="Language / Lingua">
+      <button type="button" data-lang-btn="en" aria-pressed="true">EN</button>
+      <button type="button" data-lang-btn="it" aria-pressed="false">IT</button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+<div class="ds-head">
+  <div class="wrap">
+    <div class="eyebrow" style="color:var(--cyan)"><span data-en>Technical datasheet</span><span data-it>Scheda tecnica</span></div>
+    <h1>GearStudio 2.2.2</h1>
+    <div class="ds-meta">
+      <span data-en>Engineering database and code generator for Siemens TIA Portal projects</span>
+      <span data-it>Database di ingegneria e generatore di codice per progetti Siemens TIA Portal</span>
+      <span data-en>Issue: December 2026</span><span data-it>Edizione: dicembre 2026</span>
+    </div>
+    <nav class="ds-toc" aria-label="Sections">
+      <a href="#req">01 <span data-en>Requirements</span><span data-it>Requisiti</span></a>
+      <a href="#scope">02 <span data-en>Engineering scope</span><span data-it>Ambito</span></a>
+      <a href="#mod">03 <span data-en>Modules</span><span data-it>Moduli</span></a>
+      <a href="#lib">04 <span data-en>Function library</span><span data-it>Libreria funzioni</span></a>
+      <a href="#files">05 <span data-en>Generated files</span><span data-it>File generati</span></a>
+      <a href="#tia">06 TIA Portal</a>
+      <a href="#arsenal">07 ArsenalStudio</a>
+      <a href="#sec">08 <span data-en>Security &amp; licence</span><span data-it>Sicurezza e licenza</span></a>
+      <a href="#data">09 <span data-en>Data handling</span><span data-it>Gestione dei dati</span></a>
+      <a href="#limits">10 <span data-en>Limits</span><span data-it>Limiti</span></a>
+      <a href="#" class="ds-print" onclick="window.print();return false;"><span data-en>Print / PDF</span><span data-it>Stampa / PDF</span></a>
+    </nav>
+  </div>
+</div>
+
+<div class="ds">
+<div class="wrap">
+
+<!-- 01 ─────────────────────────────────────────────────────────────────── -->
+<h2 id="req"><span class="n">01</span><span data-en>System requirements</span><span data-it>Requisiti di sistema</span></h2>
+<div class="table-scroll">
+<table class="spec">
+  <tr><th>GearStudio</th><td>
+    <span data-en>Windows 10 or Windows 11, 64-bit. The .NET runtime is included in the setup — nothing else to install.</span>
+    <span data-it>Windows 10 o Windows 11, 64 bit. Il runtime .NET è incluso nel setup: non serve installare altro.</span>
+    <small data-en>Setup about 69 MB; about 210 MB once installed, plus the project data.</small>
+    <small data-it>Setup circa 69 MB; circa 210 MB una volta installato, più i dati di progetto.</small>
+    <small data-en>The setup verifies every file before it changes anything, updates over the installed version and can run unattended (<span class="mono">/SILENT</span>, <span class="mono">/VERYSILENT</span>).</small>
+    <small data-it>Il setup verifica ogni file prima di modificare qualsiasi cosa, aggiorna sopra la versione installata e può essere eseguito senza operatore (<span class="mono">/SILENT</span>, <span class="mono">/VERYSILENT</span>).</small></td></tr>
+  <tr><th data-en>Direct import into TIA Portal</th><th data-it>Import diretto in TIA Portal</th><td>
+    <span data-en>TIA Portal V15.1 – V21 with the <i>TIA Openness</i> option, on the same PC as GearStudio. The Windows user must belong to the “Siemens TIA Openness” group.</span>
+    <span data-it>TIA Portal V15.1 – V21 con l'opzione <i>TIA Openness</i>, sullo stesso PC di GearStudio. L'utente Windows deve appartenere al gruppo “Siemens TIA Openness”.</span>
+    <small data-en>Without TIA Portal on the PC, GearStudio exports the same content as files to import elsewhere.</small>
+    <small data-it>Senza TIA Portal sul PC, GearStudio esporta lo stesso contenuto come file da importare altrove.</small></td></tr>
+  <tr><th>ArsenalStudio</th><td>
+    <span data-en>Linux x64 or ARM64 (installed as a systemd service — e.g. a virtual machine, a mini PC or a Raspberry Pi 5) or Windows x64. Runtime included.</span>
+    <span data-it>Linux x64 o ARM64 (installato come servizio systemd — ad esempio una macchina virtuale, un mini PC o un Raspberry Pi 5) oppure Windows x64. Runtime incluso.</span>
+    <small data-en>Optional: GearStudio works fully without it.</small>
+    <small data-it>Opzionale: GearStudio funziona completamente anche senza.</small></td></tr>
+  <tr><th data-en>Network</th><th data-it>Rete</th><td>
+    <span data-en>GearStudio ↔ ArsenalStudio: HTTP REST and SignalR (WebSocket) on one TCP port, 5050 by default. Web administration in any current browser.</span>
+    <span data-it>GearStudio ↔ ArsenalStudio: HTTP REST e SignalR (WebSocket) su una porta TCP, 5050 di default. Amministrazione web da qualsiasi browser aggiornato.</span>
+    <small data-en>Use it inside the company network. For access from outside, put it behind a VPN or a reverse proxy with TLS.</small>
+    <small data-it>Da usare nella rete aziendale. Per l'accesso dall'esterno, metterlo dietro una VPN o un reverse proxy con TLS.</small></td></tr>
+  <tr><th data-en>Languages</th><th data-it>Lingue</th><td>
+    <span data-en>User interface and built-in help in English. Every HMI text has two language columns (L1 / L2).</span>
+    <span data-it>Interfaccia e guida integrata in inglese. Ogni testo HMI ha due colonne di lingua (L1 / L2).</span></td></tr>
+</table>
+</div>
+
+<!-- 02 ─────────────────────────────────────────────────────────────────── -->
+<h2 id="scope"><span class="n">02</span><span data-en>Engineering scope</span><span data-it>Ambito di ingegneria</span></h2>
+<div class="table-scroll">
+<table class="spec">
+  <tr><th data-en>PLC families</th><th data-it>Famiglie di PLC</th><td>Siemens SIMATIC S7-1500 <span data-en>(including F-CPUs — standard program only)</span><span data-it>(anche CPU F — solo programma standard)</span>, S7-1200</td></tr>
+  <tr><th data-en>Generated PLC code</th><th data-it>Codice PLC generato</th><td>
+    <span data-en>SCL function blocks and functions, data block sources with optimized access, PLC data types, PLC tag tables.</span>
+    <span data-it>Blocchi funzione e funzioni SCL, sorgenti di DB ad accesso ottimizzato, tipi di dati PLC, tabelle dei tag PLC.</span></td></tr>
+  <tr><th data-en>HMI platforms</th><th data-it>Piattaforme HMI</th><td>
+    <span data-en>Tag and alarm-text lists for WinCC Classic, WinCC Unified, Ignition and iFIX. Complete screens (marshalling, Safe I/O diagnostics) for WinCC Unified.</span>
+    <span data-it>Liste di tag e testi allarme per WinCC Classic, WinCC Unified, Ignition e iFIX. Pagine complete (marshalling, diagnostica Safe I/O) per WinCC Unified.</span></td></tr>
+  <tr><th data-en>Project structure</th><th data-it>Struttura di progetto</th><td>
+    <span data-en>Job (project number) → any number of PLCs and HMI stations. Every PLC has its own equipment, I/O, hardware, recipes and tracking data.</span>
+    <span data-it>Commessa (numero di progetto) → quanti PLC e stazioni HMI servono. Ogni PLC ha le proprie apparecchiature, I/O, hardware, ricette e dati di tracking.</span></td></tr>
+  <tr><th data-en>Data entry</th><th data-it>Inserimento dati</th><td>
+    <span data-en>Grids with add-N rows with automatic numbering, fill down (Ctrl+D), fill series (Ctrl+Shift+D), paste a block from Excel (Ctrl+Shift+V), undo.</span>
+    <span data-it>Griglie con aggiunta di N righe numerate in automatico, riempimento verso il basso (Ctrl+D), serie (Ctrl+Shift+D), incolla un blocco da Excel (Ctrl+Shift+V), annulla.</span></td></tr>
+</table>
+</div>
+
+<!-- 03 ─────────────────────────────────────────────────────────────────── -->
+<h2 id="mod"><span class="n">03</span><span data-en>Modules</span><span data-it>Moduli</span></h2>
+<h3 data-en>Equipment — 15 categories</h3><h3 data-it>Apparecchiature — 15 categorie</h3>
+<div class="table-scroll">
+<table class="list">
+  <thead><tr><th>#</th><th data-en>Category</th><th data-it>Categoria</th><th data-en>Typical devices</th><th data-it>Dispositivi tipici</th></tr></thead>
+  <tbody>
+    <tr><td>01</td><td>Equipment</td><td><span data-en>Motors, pumps, fans, valves, conveyors, actuators</span><span data-it>Motori, pompe, ventilatori, valvole, trasportatori, attuatori</span></td></tr>
+    <tr><td>02</td><td>Drive Equipment</td><td><span data-en>Inverters, servo drives, soft starters, DC drives</span><span data-it>Inverter, servoazionamenti, avviatori statici, azionamenti DC</span></td></tr>
+    <tr><td>03</td><td>Analog Input</td><td><span data-en>Temperature, pressure, level, flow and weight transmitters</span><span data-it>Trasmettitori di temperatura, pressione, livello, portata e peso</span></td></tr>
+    <tr><td>04</td><td>Digital Input</td><td><span data-en>Proximity sensors, limit switches, push-buttons, photocells</span><span data-it>Sensori di prossimità, finecorsa, pulsanti, fotocellule</span></td></tr>
+    <tr><td>05</td><td>General Condition</td><td><span data-en>Process conditions not tied to one device</span><span data-it>Condizioni di processo non legate a un singolo dispositivo</span></td></tr>
+    <tr><td>06</td><td>General Alarm</td><td><span data-en>Utility, process and network alarms</span><span data-it>Allarmi di servizi, processo e rete</span></td></tr>
+    <tr><td>07</td><td>PID Regulator</td><td><span data-en>Temperature, pressure, level and flow loops</span><span data-it>Anelli di temperatura, pressione, livello e portata</span></td></tr>
+    <tr><td>08</td><td>Tension Control</td><td><span data-en>Web and strip tension loops (paper, film, metal, cable)</span><span data-it>Anelli di tiro per nastri (carta, film, metallo, cavo)</span></td></tr>
+    <tr><td>09</td><td>Steering Unit</td><td><span data-en>Hydraulic and electro-hydraulic axis control</span><span data-it>Controllo assi idraulici ed elettroidraulici</span></td></tr>
+    <tr><td>10</td><td>Sequence</td><td><span data-en>Step sequences, batches, automatic cycles</span><span data-it>Sequenze a passi, batch, cicli automatici</span></td></tr>
+    <tr><td>11</td><td>Burner</td><td><span data-en>Gas, oil and dual-fuel burners</span><span data-it>Bruciatori a gas, olio e misti</span></td></tr>
+    <tr><td>12</td><td>Setpoint</td><td><span data-en>Process setpoints, recipe parameters, limits</span><span data-it>Setpoint di processo, parametri di ricetta, limiti</span></td></tr>
+    <tr><td>13</td><td>Absolute Encoder</td><td><span data-en>Rotary and linear position measurement</span><span data-it>Misura di posizione rotativa e lineare</span></td></tr>
+    <tr><td>14</td><td>Emergency</td><td><span data-en>Emergency-stop circuits, safety-relay monitoring (status only)</span><span data-it>Circuiti di arresto d'emergenza, monitoraggio relè di sicurezza (solo stato)</span></td></tr>
+    <tr><td>15</td><td>Safety Gate</td><td><span data-en>Interlocked gates, doors, light curtains (status only)</span><span data-it>Ripari interbloccati, porte, barriere fotoelettriche (solo stato)</span></td></tr>
+  </tbody>
+</table>
+</div>
+
+<h3 style="margin-top:28px" data-en>Other modules</h3><h3 style="margin-top:28px" data-it>Altri moduli</h3>
+<div class="table-scroll">
+<table class="spec">
+  <tr><th data-en>Conditions &amp; alarms</th><th data-it>Condizioni e allarmi</th><td>
+    <span data-en>Condition, warning and alarm words per node with bit-exact mapping and texts in two languages; HMI alarm lists and a bilingual dictionary generated from the same data.</span>
+    <span data-it>Word di condizioni, avvisi e allarmi per nodo con mappatura bit esatta e testi in due lingue; liste allarmi HMI e dizionario bilingue generati dagli stessi dati.</span></td></tr>
+  <tr><th>Marshalling I/O</th><td>
+    <span data-en>DI / DO / AI / AO assignment; signal DBs and read / write functions; watchdog-protected Force DB for HMI-based forcing during commissioning; analog input and output blocks (filtering, scaling, wire break, alarms, slew, saturation) when needed.</span>
+    <span data-it>Assegnazione DI / DO / AI / AO; DB dei segnali e funzioni di lettura / scrittura; Force DB protetto da watchdog per forzare da HMI in messa in servizio; blocchi per ingressi e uscite analogiche (filtro, scalatura, rottura filo, allarmi, rampa, saturazione) quando servono.</span></td></tr>
+  <tr><th data-en>Hardware configuration</th><th data-it>Configurazione hardware</th><td>
+    <span data-en>Device view of stations, racks and slots; module catalog (S7-1500, ET 200SP); IP addresses and PROFINET device numbers; Excel round trip; AutomationML file for TIA Portal.</span>
+    <span data-it>Vista dispositivi con stazioni, rack e slot; catalogo moduli (S7-1500, ET 200SP); indirizzi IP e numeri dispositivo PROFINET; andata e ritorno Excel; file AutomationML per TIA Portal.</span></td></tr>
+  <tr><th>Safe I/O</th><td>
+    <span data-en>Registry of the fail-safe periphery, F-channel grid, diagnostic and passivation status read on the standard side, generated WinCC Unified diagnostics page with a two-step reintegration request. No F-logic is generated.</span>
+    <span data-it>Registro della periferia fail-safe, griglia dei canali F, stato di diagnostica e passivazione letto lato standard, pagina di diagnostica WinCC Unified generata con richiesta di reintegrazione in due passi. Non viene generata logica F.</span></td></tr>
+  <tr><th data-en>Line tracking</th><th data-it>Inseguimento di linea</th><td>
+    <span data-en>Position sources, condition and action catalogs, error codes, bit / word reference, simulation mode, KPIs.</span>
+    <span data-it>Sorgenti di posizione, cataloghi di condizioni e azioni, codici di errore, riferimento bit / word, modalità simulazione, KPI.</span></td></tr>
+  <tr><th data-en>Recipes</th><th data-it>Ricette</th><td>
+    <span data-en>Recipe structures sized against the target CPU limits; typed fields with scaling; transfer integrity checks and diagnostics.</span>
+    <span data-it>Strutture di ricetta dimensionate sui limiti della CPU; campi tipizzati con scalatura; controlli di integrità del trasferimento e diagnostica.</span></td></tr>
+  <tr><th data-en>Documentation</th><th data-it>Documentazione</th><td>
+    <span data-en>Excel I/O signal list and hardware list with your company logo and revision; built-in help (F1) covering every module and block option.</span>
+    <span data-it>Lista segnali I/O e lista hardware in Excel con logo aziendale e revisione; guida integrata (F1) che copre ogni modulo e ogni opzione dei blocchi.</span></td></tr>
+</table>
+</div>
+
+<!-- 04 ─────────────────────────────────────────────────────────────────── -->
+<h2 id="lib"><span class="n">04</span><span data-en>Function library — 22 blocks</span><span data-it>Libreria funzioni — 22 blocchi</span></h2>
+<p data-en>Each block is generated with the options you select; options you do not select are removed from the source. All blocks share the FBS-1 convention (status word, error bit, error ID), and time-based blocks measure the real interval between calls.</p>
+<p data-it>Ogni blocco viene generato con le opzioni selezionate; quelle non selezionate vengono tolte dal sorgente. Tutti i blocchi condividono la convenzione FBS-1 (status word, bit di errore, codice errore) e quelli a tempo misurano l'intervallo reale tra le chiamate.</p>
+<div class="table-scroll">
+<table class="list">
+  <thead><tr><th data-en>Block</th><th data-it>Blocco</th><th data-en>Area</th><th data-it>Area</th><th data-en>What it does</th><th data-it>Cosa fa</th></tr></thead>
+  <tbody>
+    <tr><td>FB_PID_AdvControl</td><td>Control</td><td><span data-en>PID with anti-windup, feed-forward, setpoint ramp, deadband and diagnostics</span><span data-it>PID con anti-windup, feed-forward, rampa del setpoint, banda morta e diagnostica</span></td></tr>
+    <tr><td>FB_Ramp</td><td>Control</td><td><span data-en>Ramp / S-curve (time or jerk), hold, quick stop, tracking, zero-crossing reversal, live stopping time and distance</span><span data-it>Rampa / curva a S (a tempo o a jerk), hold, arresto rapido, inseguimento, inversione passando per lo zero, tempo e spazio di arresto in tempo reale</span></td></tr>
+    <tr><td>FC_StopTime</td><td>Control</td><td><span data-en>Time to bring a speed to zero at a deceleration rate</span><span data-it>Tempo per portare una velocità a zero con una data decelerazione</span></td></tr>
+    <tr><td>FC_StopDistance</td><td>Control</td><td><span data-en>Distance to bring a speed to zero at a deceleration rate</span><span data-it>Spazio per portare una velocità a zero con una data decelerazione</span></td></tr>
+    <tr><td>FB_PWM</td><td>Control</td><td><span data-en>Time-proportional output from a 0–100 % duty</span><span data-it>Uscita a tempo proporzionale da un duty 0–100 %</span></td></tr>
+    <tr><td>FB_Jog</td><td>Control</td><td><span data-en>Forward / reverse jog with a ramped speed reference</span><span data-it>Jog avanti / indietro con riferimento di velocità in rampa</span></td></tr>
+    <tr><td>FB_Blink</td><td>Control</td><td><span data-en>Pulse generator with independent on and off times</span><span data-it>Generatore di impulsi con tempi di on e off indipendenti</span></td></tr>
+    <tr><td>FB_OnOffController</td><td>Control</td><td><span data-en>Two-position controller with hysteresis, reverse action, anti short-cycle</span><span data-it>Regolatore a due posizioni con isteresi, azione inversa, anti ciclo breve</span></td></tr>
+    <tr><td>FC_ScaleLimit</td><td>Signal</td><td><span data-en>Raw ↔ engineering scaling with clamp, invert, square root, offset, low cut, range check</span><span data-it>Scalatura grezzo ↔ ingegneristico con limiti, inversione, radice, offset, taglio basso, controllo campo</span></td></tr>
+    <tr><td>FB_Filter</td><td>Signal</td><td><span data-en>Median → moving average → low-pass → deadband → rate limit</span><span data-it>Mediana → media mobile → passa basso → banda morta → limite di variazione</span></td></tr>
+    <tr><td>FB_Debounce</td><td>Signal</td><td><span data-en>Boolean debounce with a stability delay</span><span data-it>Antirimbalzo di un booleano con ritardo di stabilità</span></td></tr>
+    <tr><td>FB_MotorControl</td><td>Field</td><td><span data-en>Motor manager: feedback, thermal, interlocks, reversing with dead time, star-delta with transition pause, VFD, running hours with reset, HMI with reset</span><span data-it>Gestore motore: ritorno, termico, interblocchi, inversione con tempo morto, stella-triangolo con pausa di commutazione, inverter, ore di lavoro azzerabili, HMI con reset</span></td></tr>
+    <tr><td>FB_ValveControl</td><td>Field</td><td><span data-en>On/off and modulating valve: travel monitoring, limit switches, lost-position fault, fail position, stroke count with reset, HMI with reset</span><span data-it>Valvola on/off e modulante: controllo corsa, finecorsa, guasto di posizione persa, posizione di sicurezza, conteggio manovre azzerabile, HMI con reset</span></td></tr>
+    <tr><td>FB_Totalizer</td><td>Process</td><td><span data-en>Rate → total integration with time base, low cut, batch preset, rollover, plausibility</span><span data-it>Integrazione portata → totale con base tempi, taglio basso, preset di lotto, rollover, plausibilità</span></td></tr>
+    <tr><td>FB_CycleTimeMonitor</td><td>Diagnostics</td><td><span data-en>PLC cycle-time monitor with min / max and timestamps</span><span data-it>Monitor del tempo di ciclo PLC con minimo / massimo e timestamp</span></td></tr>
+    <tr><td>FC_LimitAlarm</td><td>Diagnostics</td><td><span data-en>HiHi / Hi / Lo / LoLo flags and status word</span><span data-it>Flag HiHi / Hi / Lo / LoLo e status word</span></td></tr>
+    <tr><td>FB_SpeedMonitor</td><td>Diagnostics</td><td><span data-en>Standstill, over-speed and under-speed with on-delay</span><span data-it>Fermo, sovravelocità e sottovelocità con ritardo</span></td></tr>
+    <tr><td>FB_RunHours</td><td>Diagnostics</td><td><span data-en>Running hours with maintenance-due flag and service reset</span><span data-it>Ore di funzionamento con avviso di manutenzione e reset dopo il servizio</span></td></tr>
+    <tr><td>FC_Characteristic</td><td>Math</td><td><span data-en>Piecewise-linear curve through up to 16 breakpoints</span><span data-it>Curva lineare a tratti con fino a 16 punti</span></td></tr>
+    <tr><td>FC_Selector</td><td>Math</td><td><span data-en>1-of-8 multiplexer for Real values</span><span data-it>Multiplexer 1 su 8 per valori Real</span></td></tr>
+    <tr><td>FC_Conversions</td><td>Conversion</td><td><span data-en>Data-type conversion builder, one FC per conversion</span><span data-it>Generatore di conversioni di tipo, una FC per conversione</span></td></tr>
+    <tr><td>FC_BitPack</td><td>Data</td><td><span data-en>Pack 16 Bools into a Word and unpack it</span><span data-it>Impacchetta 16 Bool in una Word e viceversa</span></td></tr>
+  </tbody>
+</table>
+</div>
+<div class="note info" data-en>Every option of every block is documented in the built-in help with its theory, and covered by automated generator checks, reference simulations and a scan-by-scan run of the generated SCL itself. All of them must pass before each setup is built.</div>
+<div class="note info" data-it>Ogni opzione di ogni blocco è documentata nella guida integrata con la sua teoria ed è coperta da controlli automatici del generatore, simulazioni di riferimento e un'esecuzione scansione per scansione del codice SCL generato. Devono passare tutti prima di creare ogni setup.</div>
+
+<!-- 05 ─────────────────────────────────────────────────────────────────── -->
+<h2 id="files"><span class="n">05</span><span data-en>Generated files</span><span data-it>File generati</span></h2>
+<div class="table-scroll">
+<table class="list">
+  <thead><tr><th data-en>File</th><th data-it>File</th><th data-en>Content</th><th data-it>Contenuto</th></tr></thead>
+  <tbody>
+    <tr><td>*.scl</td><td><span data-en>Library blocks; marshalling read / write functions; analog input / output blocks</span><span data-it>Blocchi della libreria; funzioni di lettura / scrittura del marshalling; blocchi ingresso / uscita analogici</span></td></tr>
+    <tr><td>*.db</td><td><span data-en>Data block sources: equipment categories, marshalling signals, Force DB</span><span data-it>Sorgenti dei DB: categorie di apparecchiature, segnali di marshalling, Force DB</span></td></tr>
+    <tr><td>*.udt</td><td><span data-en>PLC data types used by the generated blocks</span><span data-it>Tipi di dati PLC usati dai blocchi generati</span></td></tr>
+    <tr><td>PLC_Tags.xlsx</td><td><span data-en>Address-based PLC tag table</span><span data-it>Tabella dei tag PLC per indirizzo</span></td></tr>
+    <tr><td>Hardware.aml</td><td><span data-en>AutomationML hardware topology: CPU, stations, slots, modules, addresses</span><span data-it>Topologia hardware AutomationML: CPU, stazioni, slot, moduli, indirizzi</span></td></tr>
+    <tr><td>HMI_*.xlsx / .txt / .csv</td><td><span data-en>HMI tag tables for WinCC Unified (xlsx), WinCC Classic (txt), Ignition and iFIX (csv)</span><span data-it>Tabelle dei tag HMI per WinCC Unified (xlsx), WinCC Classic (txt), Ignition e iFIX (csv)</span></td></tr>
+    <tr><td>HMI_*.xml</td><td><span data-en>WinCC Unified screens: marshalling and Safe I/O diagnostics</span><span data-it>Pagine WinCC Unified: marshalling e diagnostica Safe I/O</span></td></tr>
+    <tr><td>Cond_Alarm_*.txt</td><td><span data-en>Bilingual condition and alarm texts</span><span data-it>Testi di condizioni e allarmi in due lingue</span></td></tr>
+    <tr><td>Supervisory_DB_*.csv</td><td><span data-en>Level-2 signal list (name, description, range)</span><span data-it>Lista segnali per il livello 2 (nome, descrizione, campo)</span></td></tr>
+    <tr><td>Dictionary_*.xlsx</td><td><span data-en>Bilingual dictionary of all texts, for translation review</span><span data-it>Dizionario bilingue di tutti i testi, per la revisione delle traduzioni</span></td></tr>
+    <tr><td>I_O_Signal_List_*.xlsx</td><td><span data-en>Signal list for the electrical design, with logo and revision</span><span data-it>Lista segnali per la progettazione elettrica, con logo e revisione</span></td></tr>
+    <tr><td>Hardware_Architecture_*.xlsx</td><td><span data-en>Hardware list, one row per slot, with statistics</span><span data-it>Lista hardware, una riga per slot, con statistiche</span></td></tr>
+  </tbody>
+</table>
+</div>
+
+<!-- 06 ─────────────────────────────────────────────────────────────────── -->
+<h2 id="tia"><span class="n">06</span>TIA Portal</h2>
+<div class="table-scroll">
+<table class="spec">
+  <tr><th data-en>Connection</th><th data-it>Collegamento</th><td>
+    <span data-en>Through TIA Openness to the TIA Portal instance open on the same PC. Each action starts a short-lived helper process that attaches, works and exits — there is no permanent connection.</span>
+    <span data-it>Tramite TIA Openness all'istanza di TIA Portal aperta sullo stesso PC. Ogni azione avvia un processo di supporto che si collega, lavora e termina — non c'è un collegamento permanente.</span></td></tr>
+  <tr><th data-en>Actions</th><th data-it>Azioni</th><td>
+    <span data-en>Import SCL blocks and DB sources, import tag tables, build the WinCC Unified marshalling screen, compile the PLC with an error / warning report.</span>
+    <span data-it>Import di blocchi SCL e sorgenti DB, import delle tabelle tag, costruzione della pagina di marshalling WinCC Unified, compilazione del PLC con report di errori / avvisi.</span></td></tr>
+  <tr><th data-en>TIA Portal on another PC</th><th data-it>TIA Portal su un altro PC</th><td>
+    <span data-en>The same content is exported as files, with the import path in TIA Portal documented for each one.</span>
+    <span data-it>Lo stesso contenuto viene esportato come file, con il percorso di import in TIA Portal documentato per ciascuno.</span></td></tr>
+  <tr><th data-en>PLC communication</th><th data-it>Comunicazione con i PLC</th><td>
+    <span data-en>None. GearStudio never connects to a PLC; download and online work stay in TIA Portal.</span>
+    <span data-it>Nessuna. GearStudio non si collega mai a un PLC; caricamento e lavoro online restano in TIA Portal.</span></td></tr>
+</table>
+</div>
+
+<!-- 07 ─────────────────────────────────────────────────────────────────── -->
+<h2 id="arsenal"><span class="n">07</span>ArsenalStudio</h2>
+<div class="table-scroll">
+<table class="spec">
+  <tr><th data-en>Sync model</th><th data-it>Modello di sincronizzazione</th><td>
+    <span data-en>Local first: each engineer works on a local copy and chooses when to Check-In (upload the changed categories) or Refresh. A refresh that cannot read the server changes nothing. Real-time notices show what colleagues changed, without overwriting local work.</span>
+    <span data-it>Prima il locale: ogni ingegnere lavora su una copia locale e sceglie quando fare Check-In (caricare le categorie modificate) o aggiornare. Un aggiornamento che non riesce a leggere il server non cambia nulla. Avvisi in tempo reale mostrano cosa hanno cambiato i colleghi, senza sovrascrivere il lavoro locale.</span></td></tr>
+  <tr><th data-en>Concurrent editing</th><th data-it>Modifiche concorrenti</th><td>
+    <span data-en>Node locks taken automatically on the first edit and released at Check-In; takeover with confirmation; conflict dialog that shows both versions.</span>
+    <span data-it>Lock dei nodi presi automaticamente alla prima modifica e rilasciati al Check-In; presa in carico con conferma; finestra dei conflitti che mostra entrambe le versioni.</span></td></tr>
+  <tr><th data-en>Isolation</th><th data-it>Isolamento</th><td>
+    <span data-en>Workspaces with their own password and project limit — one server can host several companies or departments.</span>
+    <span data-it>Workspace con password e limite di progetti propri — un server può ospitare più aziende o reparti.</span></td></tr>
+  <tr><th data-en>Users and devices</th><th data-it>Utenti e dispositivi</th><td>
+    <span data-en>Accounts with Admin, Engineer and Device roles; new workstations wait for approval and can be blocked.</span>
+    <span data-it>Account con ruoli Admin, Engineer e Device; le nuove postazioni attendono l'approvazione e possono essere bloccate.</span></td></tr>
+  <tr><th data-en>Data protection</th><th data-it>Protezione dei dati</th><td>
+    <span data-en>Recycle bin for projects, audit log of every operation, automatic database backups with rotation, rollback, safety copy before any automatic database repair.</span>
+    <span data-it>Cestino dei progetti, registro di ogni operazione, backup automatici del database a rotazione, rollback, copia di sicurezza prima di ogni riparazione automatica del database.</span></td></tr>
+  <tr><th data-en>Web administration</th><th data-it>Amministrazione web</th><td>
+    <span data-en>Dashboard, projects, data explorers (hardware, marshalling, recipes, Safe I/O, tracking, catalog), sessions, recycle bin, users, devices, workspaces, backups, logs, system health.</span>
+    <span data-it>Dashboard, progetti, esploratori dei dati (hardware, marshalling, ricette, Safe I/O, tracking, catalogo), sessioni, cestino, utenti, dispositivi, workspace, backup, log, stato del sistema.</span></td></tr>
+  <tr><th data-en>Storage</th><th data-it>Archiviazione</th><td><span data-en>SQLite, a single database file on the server.</span><span data-it>SQLite, un unico file di database sul server.</span></td></tr>
+</table>
+</div>
+
+<!-- 08 ─────────────────────────────────────────────────────────────────── -->
+<h2 id="sec"><span class="n">08</span><span data-en>Security and licence</span><span data-it>Sicurezza e licenza</span></h2>
+<div class="table-scroll">
+<table class="spec">
+  <tr><th data-en>Licence</th><th data-it>Licenza</th><td>
+    <span data-en>Per workstation. A licence file signed with RSA-4096 and bound to the PC's hardware fingerprint (a one-way hash). Stored encrypted for the Windows user. No account and no internet connection needed to activate or to work.</span>
+    <span data-it>Per postazione. Un file di licenza firmato RSA-4096 e legato all'impronta hardware del PC (un hash non reversibile). Conservato cifrato per l'utente Windows. Nessun account e nessuna connessione internet necessari per attivare o lavorare.</span></td></tr>
+  <tr><th data-en>Licence terms available</th><th data-it>Durate disponibili</th><td><span data-en>14-day evaluation, 1 month, 1 year, perpetual.</span><span data-it>Valutazione 14 giorni, 1 mese, 1 anno, perpetua.</span></td></tr>
+  <tr><th data-en>Server authentication</th><th data-it>Autenticazione al server</th><td>
+    <span data-en>Signed tokens (JWT), passwords stored as bcrypt hashes, roles, device approval, workspace passwords.</span>
+    <span data-it>Token firmati (JWT), password salvate come hash bcrypt, ruoli, approvazione dei dispositivi, password dei workspace.</span></td></tr>
+  <tr><th data-en>Transport</th><th data-it>Trasporto</th><td>
+    <span data-en>HTTP on the company network. For remote access use a VPN or a reverse proxy with TLS in front of the server.</span>
+    <span data-it>HTTP nella rete aziendale. Per l'accesso remoto usare una VPN o un reverse proxy con TLS davanti al server.</span></td></tr>
+  <tr><th data-en>Vulnerability reports</th><th data-it>Segnalazione di vulnerabilità</th><td><a href="security.html"><span data-en>Security and vulnerability reporting</span><span data-it>Sicurezza e segnalazione delle vulnerabilità</span></a></td></tr>
+</table>
+</div>
+
+<!-- 09 ─────────────────────────────────────────────────────────────────── -->
+<h2 id="data"><span class="n">09</span><span data-en>Data handling</span><span data-it>Gestione dei dati</span></h2>
+<div class="table-scroll">
+<table class="spec">
+  <tr><th data-en>Where project data lives</th><th data-it>Dove stanno i dati di progetto</th><td>
+    <span data-en>On the engineer's PC (a local database in the Windows user profile) and, if used, on your own ArsenalStudio. The publisher never receives project data.</span>
+    <span data-it>Sul PC dell'ingegnere (un database locale nel profilo utente di Windows) e, se usato, sul tuo ArsenalStudio. L'editore non riceve mai dati di progetto.</span></td></tr>
+  <tr><th data-en>Outgoing connections</th><th data-it>Connessioni in uscita</th><td>
+    <span data-en>Only to the ArsenalStudio you configure and, at start-up, a licence-status check: GearStudio reads the publisher's revocation list on GitHub and sends no project data. No telemetry, no analytics.</span>
+    <span data-it>Solo verso l'ArsenalStudio che configuri e, all'avvio, un controllo dello stato della licenza: GearStudio legge la lista delle revoche dell'editore su GitHub e non invia dati di progetto. Nessuna telemetria, nessuna statistica d'uso.</span></td></tr>
+  <tr><th data-en>Safety copies</th><th data-it>Copie di sicurezza</th><td>
+    <span data-en>Before a version update GearStudio copies the local database; before overwriting from the server it takes a backup of each project (automatic backups are on by default). Projects removed by a refresh go to the recycle bin.</span>
+    <span data-it>Prima di un aggiornamento di versione GearStudio copia il database locale; prima di sovrascrivere dal server fa un backup di ogni progetto (i backup automatici sono attivi di default). I progetti rimossi da un aggiornamento finiscono nel cestino.</span></td></tr>
+</table>
+</div>
+
+<!-- 10 ─────────────────────────────────────────────────────────────────── -->
+<h2 id="limits"><span class="n">10</span><span data-en>Limits and responsibilities</span><span data-it>Limiti e responsabilità</span></h2>
+<div class="note" data-en><b>Not safety-related.</b> GearStudio does not generate, modify or import safety logic. All generated code belongs to the standard program and is not safety-related within the meaning of IEC 61508, IEC 62061 or ISO 13849. The user remains responsible for reviewing and validating all generated code before commissioning, and for the risk assessment of the machine.</div>
+<div class="note" data-it><b>Non safety-related.</b> GearStudio non genera, non modifica e non importa logica di sicurezza. Tutto il codice generato appartiene al programma standard e non è safety-related ai sensi di IEC 61508, IEC 62061 o ISO 13849. L'utilizzatore resta responsabile della verifica e della validazione di tutto il codice generato prima della messa in servizio, e della valutazione dei rischi della macchina.</div>
+<ul data-en>
+  <li>PLC code is generated for Siemens SIMATIC S7-1500 and S7-1200 only.</li>
+  <li>Direct import needs TIA Portal with the Openness option on the same PC.</li>
+  <li>Complete HMI screens are generated for WinCC Unified; for the other platforms GearStudio produces tag and text lists.</li>
+</ul>
+<ul data-it>
+  <li>Il codice PLC viene generato solo per Siemens SIMATIC S7-1500 e S7-1200.</li>
+  <li>L'import diretto richiede TIA Portal con l'opzione Openness sullo stesso PC.</li>
+  <li>Le pagine HMI complete vengono generate per WinCC Unified; per le altre piattaforme GearStudio produce liste di tag e testi.</li>
+</ul>
+<p style="font-size:.86rem;color:var(--muted);margin-top:28px" data-en>Specifications may change with new versions. Siemens, SIMATIC, STEP 7, TIA Portal and WinCC are trademarks of Siemens AG; Ignition, iFIX and other product names are trademarks of their respective owners. GearStudio is not affiliated with, endorsed or sponsored by them.</p>
+<p style="font-size:.86rem;color:var(--muted);margin-top:28px" data-it>Le specifiche possono cambiare con le nuove versioni. Siemens, SIMATIC, STEP 7, TIA Portal e WinCC sono marchi di Siemens AG; Ignition, iFIX e gli altri nomi di prodotto sono marchi dei rispettivi titolari. GearStudio non è affiliato, approvato o sponsorizzato da essi.</p>
+
+</div>
+</div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <a class="brand" href="index.html"><img src="assets/img/gs-mark-96.png" alt="" width="28" height="28"><b style="font-size:1.2rem">Gear<span class="brand-studio">Studio</span></b></a>
+      </div>
+      <div>
+        <h4><span data-en>Product</span><span data-it>Prodotto</span></h4>
+        <a href="index.html#modules"><span data-en>Modules</span><span data-it>Moduli</span></a>
+        <a href="datasheet.html"><span data-en>Datasheet</span><span data-it>Scheda tecnica</span></a>
+        <a href="security.html"><span data-en>Security &amp; vulnerabilities</span><span data-it>Sicurezza e vulnerabilità</span></a>
+      </div>
+      <div>
+        <h4><span data-en>Legal</span><span data-it>Note legali</span></h4>
+        <a href="legal.html"><span data-en>Legal notice</span><span data-it>Note legali</span></a>
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html"><span data-en>Licence conditions</span><span data-it>Condizioni di licenza</span></a>
+        <a href="third-party.html"><span data-en>Third-party software</span><span data-it>Software di terze parti</span></a>
+      </div>
+    </div>
+    <div class="legal-line">© 2025–<span data-year>2026</span> Leonardo Dogariu</div>
+  </div>
+</footer>
+<script src="assets/js/site.js"></script>
+</body>
+</html>
