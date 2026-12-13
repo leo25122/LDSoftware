@@ -37,7 +37,7 @@
 <div class="ds-head">
   <div class="wrap">
     <div class="eyebrow" style="color:var(--cyan)"><span data-en>Technical datasheet</span><span data-it>Scheda tecnica</span></div>
-    <h1>GearStudio 2.2.5</h1>
+    <h1>GearStudio 2.2.6</h1>
     <div class="ds-meta">
       <span data-en>Engineering database and code generator for Siemens TIA Portal projects</span>
       <span data-it>Database di ingegneria e generatore di codice per progetti Siemens TIA Portal</span>
@@ -156,8 +156,8 @@
     <span data-en>Registry of the fail-safe periphery, F-channel grid, diagnostic and passivation status read on the standard side, generated WinCC Unified diagnostics page with a two-step reintegration request. No F-logic is generated.</span>
     <span data-it>Registro della periferia fail-safe, griglia dei canali F, stato di diagnostica e passivazione letto lato standard, pagina di diagnostica WinCC Unified generata con richiesta di reintegrazione in due passi. Non viene generata logica F.</span></td></tr>
   <tr><th data-en>Line tracking</th><th data-it>Inseguimento di linea</th><td>
-    <span data-en>Position sources, condition and action catalogs, error codes, bit / word reference, simulation mode, KPIs.</span>
-    <span data-it>Sorgenti di posizione, cataloghi di condizioni e azioni, codici di errore, riferimento bit / word, modalità simulazione, KPI.</span></td></tr>
+    <span data-en>Every item is followed from the photocell to the end of the line, by encoder or by the speed of the belt, on one or more sections. It carries its own data (a code, a measured value, a result). Events at chosen positions, with conditions, switch outputs, count or take the item off. Faults are reported by name; a simulation fills the line without a belt.</span>
+    <span data-it>Ogni pezzo è seguito dalla fotocellula alla fine della linea, con encoder o con la velocità del nastro, su una o più sezioni. Porta con sé i propri dati (un codice, un valore misurato, un esito). Eventi a posizioni scelte, con condizioni, comandano uscite, contano o tolgono il pezzo. I guasti sono segnalati per nome; una simulazione riempie la linea senza nastro.</span></td></tr>
   <tr><th data-en>Recipes</th><th data-it>Ricette</th><td>
     <span data-en>Recipe structures sized against the target CPU limits; typed fields with scaling; transfer integrity checks and diagnostics.</span>
     <span data-it>Strutture di ricetta dimensionate sui limiti della CPU; campi tipizzati con scalatura; controlli di integrità del trasferimento e diagnostica.</span></td></tr>
@@ -213,15 +213,15 @@
     <tr><td>*.db</td><td><span data-en>Data block sources: equipment categories, marshalling signals, Force DB</span><span data-it>Sorgenti dei DB: categorie di apparecchiature, segnali di marshalling, Force DB</span></td></tr>
     <tr><td>*.udt</td><td><span data-en>PLC data types used by the generated blocks</span><span data-it>Tipi di dati PLC usati dai blocchi generati</span></td></tr>
     <tr><td>PLC_Tags.xlsx</td><td><span data-en>Address-based PLC tag table</span><span data-it>Tabella dei tag PLC per indirizzo</span></td></tr>
-    <tr><td>Hardware.aml</td><td><span data-en>AutomationML hardware topology: CPU, stations, slots, modules, addresses</span><span data-it>Topologia hardware AutomationML: CPU, stazioni, slot, moduli, indirizzi</span></td></tr>
+    <tr><td>HwConfig_*.aml</td><td><span data-en>AutomationML hardware topology: CPU, stations, slots, modules, addresses</span><span data-it>Topologia hardware AutomationML: CPU, stazioni, slot, moduli, indirizzi</span></td></tr>
     <tr><td>HMI_*.xlsx / .txt / .csv</td><td><span data-en>HMI tag tables: WinCC Unified (xlsx) for every page; WinCC Classic (txt), Ignition and iFIX (csv) for the marshalling signals</span><span data-it>Tabelle dei tag HMI: WinCC Unified (xlsx) per ogni pagina; WinCC Classic (txt), Ignition e iFIX (csv) per i segnali di marshalling</span></td></tr>
     <tr><td>HMI_*_README.txt</td><td><span data-en>README of a generated HMI page: its tags and what the operator can change</span><span data-it>README di una pagina HMI generata: i suoi tag e cosa può modificare l'operatore</span></td></tr>
     <tr><td>RUN_ON_TIA_MACHINE.bat</td><td><span data-en>Portable package that builds the HMI page on the PC where TIA Portal is installed</span><span data-it>Pacchetto portabile che costruisce la pagina HMI sul PC dove è installato TIA Portal</span></td></tr>
-    <tr><td>Cond_Alarm_*.txt</td><td><span data-en>Bilingual condition and alarm texts</span><span data-it>Testi di condizioni e allarmi in due lingue</span></td></tr>
-    <tr><td>Supervisory_DB_*.csv</td><td><span data-en>Level-2 signal list (name, description, range)</span><span data-it>Lista segnali per il livello 2 (nome, descrizione, campo)</span></td></tr>
-    <tr><td>Dictionary_*.xlsx</td><td><span data-en>Bilingual dictionary of all texts, for translation review</span><span data-it>Dizionario bilingue di tutti i testi, per la revisione delle traduzioni</span></td></tr>
-    <tr><td>I_O_Signal_List_*.xlsx</td><td><span data-en>Signal list for the electrical design, with logo and revision</span><span data-it>Lista segnali per la progettazione elettrica, con logo e revisione</span></td></tr>
-    <tr><td>Hardware_Architecture_*.xlsx</td><td><span data-en>Hardware list, one row per slot, with statistics</span><span data-it>Lista hardware, una riga per slot, con statistiche</span></td></tr>
+    <tr><td>*_Texts.xlsx</td><td><span data-en>Bilingual condition and alarm texts</span><span data-it>Testi di condizioni e allarmi in due lingue</span></td></tr>
+    <tr><td>*_SupervisoryDB.db</td><td><span data-en>Data block with one value per item for a supervisory system (MES / SCADA)</span><span data-it>DB con un valore per elemento per un sistema di supervisione (MES / SCADA)</span></td></tr>
+    <tr><td>*_Dictionary.xlsx / .txt</td><td><span data-en>Bilingual dictionary of all texts, for translation review</span><span data-it>Dizionario bilingue di tutti i testi, per la revisione delle traduzioni</span></td></tr>
+    <tr><td>*_IOList_Rev*.xlsx</td><td><span data-en>Signal list for the electrical design, with logo and revision</span><span data-it>Lista segnali per la progettazione elettrica, con logo e revisione</span></td></tr>
+    <tr><td>HwConfig_*.xlsx</td><td><span data-en>Hardware list, one row per slot, with statistics</span><span data-it>Lista hardware, una riga per slot, con statistiche</span></td></tr>
   </tbody>
 </table>
 </div>
