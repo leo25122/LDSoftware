@@ -213,43 +213,94 @@ Microsoft.Extensions.Caching.Abstractions 8.0.0  -  MIT
 Microsoft.Extensions.Caching.Memory 8.0.1  -  MIT
    © Microsoft Corporation. All rights reserved.
    https://dot.net/
-Microsoft.Extensions.Configuration.Abstractions 8.0.0  -  MIT
+Microsoft.Extensions.Configuration.Abstractions 9.0.0  -  MIT
    © Microsoft Corporation. All rights reserved.
    https://dot.net/
-Microsoft.Extensions.Configuration.Binder 8.0.0  -  MIT
+Microsoft.Extensions.Configuration.Binder 9.0.0  -  MIT
    © Microsoft Corporation. All rights reserved.
    https://dot.net/
-Microsoft.Extensions.DependencyInjection.Abstractions 8.0.2  -  MIT
+Microsoft.Extensions.Configuration.CommandLine 9.0.0  -  MIT
    © Microsoft Corporation. All rights reserved.
    https://dot.net/
-Microsoft.Extensions.DependencyInjection 8.0.1  -  MIT
+Microsoft.Extensions.Configuration.EnvironmentVariables 9.0.0  -  MIT
+   © Microsoft Corporation. All rights reserved.
+   https://dot.net/
+Microsoft.Extensions.Configuration.FileExtensions 9.0.0  -  MIT
+   © Microsoft Corporation. All rights reserved.
+   https://dot.net/
+Microsoft.Extensions.Configuration.Json 9.0.0  -  MIT
+   © Microsoft Corporation. All rights reserved.
+   https://dot.net/
+Microsoft.Extensions.Configuration.UserSecrets 9.0.0  -  MIT
+   © Microsoft Corporation. All rights reserved.
+   https://dot.net/
+Microsoft.Extensions.Configuration 9.0.0  -  MIT
+   © Microsoft Corporation. All rights reserved.
+   https://dot.net/
+Microsoft.Extensions.DependencyInjection.Abstractions 9.0.0  -  MIT
+   © Microsoft Corporation. All rights reserved.
+   https://dot.net/
+Microsoft.Extensions.DependencyInjection 9.0.0  -  MIT
    © Microsoft Corporation. All rights reserved.
    https://dot.net/
 Microsoft.Extensions.DependencyModel 8.0.2  -  MIT
    © Microsoft Corporation. All rights reserved.
    https://dot.net/
-Microsoft.Extensions.Diagnostics.Abstractions 8.0.0  -  MIT
+Microsoft.Extensions.Diagnostics.Abstractions 9.0.0  -  MIT
+   © Microsoft Corporation. All rights reserved.
+   https://dot.net/
+Microsoft.Extensions.Diagnostics 9.0.0  -  MIT
    © Microsoft Corporation. All rights reserved.
    https://dot.net/
 Microsoft.Extensions.Features 8.0.11  -  MIT
    © Microsoft Corporation. All rights reserved.
    https://asp.net/
-Microsoft.Extensions.FileProviders.Abstractions 8.0.0  -  MIT
+Microsoft.Extensions.FileProviders.Abstractions 9.0.0  -  MIT
    © Microsoft Corporation. All rights reserved.
    https://dot.net/
-Microsoft.Extensions.Hosting.Abstractions 8.0.0  -  MIT
+Microsoft.Extensions.FileProviders.Physical 9.0.0  -  MIT
    © Microsoft Corporation. All rights reserved.
    https://dot.net/
-Microsoft.Extensions.Logging.Abstractions 8.0.2  -  MIT
+Microsoft.Extensions.FileSystemGlobbing 9.0.0  -  MIT
    © Microsoft Corporation. All rights reserved.
    https://dot.net/
-Microsoft.Extensions.Logging 8.0.1  -  MIT
+Microsoft.Extensions.Hosting.Abstractions 9.0.0  -  MIT
    © Microsoft Corporation. All rights reserved.
    https://dot.net/
-Microsoft.Extensions.Options 8.0.2  -  MIT
+Microsoft.Extensions.Hosting.WindowsServices 9.0.0  -  MIT
    © Microsoft Corporation. All rights reserved.
    https://dot.net/
-Microsoft.Extensions.Primitives 8.0.0  -  MIT
+Microsoft.Extensions.Hosting 9.0.0  -  MIT
+   © Microsoft Corporation. All rights reserved.
+   https://dot.net/
+Microsoft.Extensions.Logging.Abstractions 9.0.0  -  MIT
+   © Microsoft Corporation. All rights reserved.
+   https://dot.net/
+Microsoft.Extensions.Logging.Configuration 9.0.0  -  MIT
+   © Microsoft Corporation. All rights reserved.
+   https://dot.net/
+Microsoft.Extensions.Logging.Console 9.0.0  -  MIT
+   © Microsoft Corporation. All rights reserved.
+   https://dot.net/
+Microsoft.Extensions.Logging.Debug 9.0.0  -  MIT
+   © Microsoft Corporation. All rights reserved.
+   https://dot.net/
+Microsoft.Extensions.Logging.EventLog 9.0.0  -  MIT
+   © Microsoft Corporation. All rights reserved.
+   https://dot.net/
+Microsoft.Extensions.Logging.EventSource 9.0.0  -  MIT
+   © Microsoft Corporation. All rights reserved.
+   https://dot.net/
+Microsoft.Extensions.Logging 9.0.0  -  MIT
+   © Microsoft Corporation. All rights reserved.
+   https://dot.net/
+Microsoft.Extensions.Options.ConfigurationExtensions 9.0.0  -  MIT
+   © Microsoft Corporation. All rights reserved.
+   https://dot.net/
+Microsoft.Extensions.Options 9.0.0  -  MIT
+   © Microsoft Corporation. All rights reserved.
+   https://dot.net/
+Microsoft.Extensions.Primitives 9.0.0  -  MIT
    © Microsoft Corporation. All rights reserved.
    https://dot.net/
 Microsoft.IdentityModel.Abstractions 7.1.2  -  MIT
@@ -318,13 +369,16 @@ System.Composition.TypedParts 6.0.0  -  MIT
 System.Composition 6.0.0  -  MIT
    © Microsoft Corporation. All rights reserved.
    https://dot.net/
-System.Diagnostics.DiagnosticSource 8.0.0  -  MIT
+System.Diagnostics.DiagnosticSource 9.0.0  -  MIT
+   © Microsoft Corporation. All rights reserved.
+   https://dot.net/
+System.Diagnostics.EventLog 9.0.0  -  MIT
    © Microsoft Corporation. All rights reserved.
    https://dot.net/
 System.IdentityModel.Tokens.Jwt 7.1.2  -  MIT
    © Microsoft Corporation. All rights reserved.
    https://github.com/AzureAD/azure-activedirectory-identitymodel-extensions-for-dotnet
-System.IO.Pipelines 8.0.0  -  MIT
+System.IO.Pipelines 9.0.0  -  MIT
    © Microsoft Corporation. All rights reserved.
    https://dot.net/
 System.Memory 4.5.3  -  MIT
@@ -336,7 +390,16 @@ System.Reflection.Metadata 6.0.1  -  MIT
 System.Runtime.CompilerServices.Unsafe 6.0.0  -  MIT
    © Microsoft Corporation. All rights reserved.
    https://dot.net/
+System.ServiceProcess.ServiceController 9.0.0  -  MIT
+   © Microsoft Corporation. All rights reserved.
+   https://dot.net/
 System.Text.Encoding.CodePages 6.0.0  -  MIT
+   © Microsoft Corporation. All rights reserved.
+   https://dot.net/
+System.Text.Encodings.Web 9.0.0  -  MIT
+   © Microsoft Corporation. All rights reserved.
+   https://dot.net/
+System.Text.Json 9.0.0  -  MIT
    © Microsoft Corporation. All rights reserved.
    https://dot.net/
 System.Threading.Channels 8.0.0  -  MIT
@@ -400,7 +463,7 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
---- Microsoft.Bcl.AsyncInterfaces, Microsoft.Bcl.TimeProvider, Microsoft.Extensions.Caching.Abstractions, Microsoft.Extensions.Caching.Memory, Microsoft.Extensions.Configuration.Abstractions, Microsoft.Extensions.Configuration.Binder, Microsoft.Extensions.DependencyInjection, Microsoft.Extensions.DependencyInjection.Abstractions, Microsoft.Extensions.DependencyModel, Microsoft.Extensions.Diagnostics.Abstractions, Microsoft.Extensions.FileProviders.Abstractions, Microsoft.Extensions.Hosting.Abstractions, Microsoft.Extensions.Logging, Microsoft.Extensions.Logging.Abstractions, Microsoft.Extensions.Options, Microsoft.Extensions.Primitives, System.Buffers, System.Collections.Immutable, System.Composition, System.Composition.AttributedModel, System.Composition.Convention, System.Composition.Hosting, System.Composition.Runtime, System.Composition.TypedParts, System.Diagnostics.DiagnosticSource, System.IO.Packaging, System.IO.Pipelines, System.Management, System.Memory, System.Net.ServerSentEvents, System.Numerics.Vectors, System.Reflection.Metadata, System.Runtime.CompilerServices.Unsafe, System.Security.Cryptography.ProtectedData, System.Text.Encoding.CodePages, System.Text.Encodings.Web, System.Text.Json, System.Threading.Channels, System.Threading.Tasks.Extensions, System.ValueTuple
+--- Microsoft.Bcl.AsyncInterfaces, Microsoft.Bcl.TimeProvider, Microsoft.Extensions.Caching.Abstractions, Microsoft.Extensions.Caching.Memory, Microsoft.Extensions.Configuration, Microsoft.Extensions.Configuration.Abstractions, Microsoft.Extensions.Configuration.Binder, Microsoft.Extensions.Configuration.CommandLine, Microsoft.Extensions.Configuration.EnvironmentVariables, Microsoft.Extensions.Configuration.FileExtensions, Microsoft.Extensions.Configuration.Json, Microsoft.Extensions.Configuration.UserSecrets, Microsoft.Extensions.DependencyInjection, Microsoft.Extensions.DependencyInjection.Abstractions, Microsoft.Extensions.DependencyModel, Microsoft.Extensions.Diagnostics, Microsoft.Extensions.Diagnostics.Abstractions, Microsoft.Extensions.FileProviders.Abstractions, Microsoft.Extensions.FileProviders.Physical, Microsoft.Extensions.FileSystemGlobbing, Microsoft.Extensions.Hosting, Microsoft.Extensions.Hosting.Abstractions, Microsoft.Extensions.Hosting.WindowsServices, Microsoft.Extensions.Logging, Microsoft.Extensions.Logging.Abstractions, Microsoft.Extensions.Logging.Configuration, Microsoft.Extensions.Logging.Console, Microsoft.Extensions.Logging.Debug, Microsoft.Extensions.Logging.EventLog, Microsoft.Extensions.Logging.EventSource, Microsoft.Extensions.Options, Microsoft.Extensions.Options.ConfigurationExtensions, Microsoft.Extensions.Primitives, System.Buffers, System.Collections.Immutable, System.Composition, System.Composition.AttributedModel, System.Composition.Convention, System.Composition.Hosting, System.Composition.Runtime, System.Composition.TypedParts, System.Diagnostics.DiagnosticSource, System.Diagnostics.EventLog, System.IO.Packaging, System.IO.Pipelines, System.Management, System.Memory, System.Net.ServerSentEvents, System.Numerics.Vectors, System.Reflection.Metadata, System.Runtime.CompilerServices.Unsafe, System.Security.Cryptography.ProtectedData, System.ServiceProcess.ServiceController, System.Text.Encoding.CodePages, System.Text.Encodings.Web, System.Text.Json, System.Threading.Channels, System.Threading.Tasks.Extensions, System.ValueTuple
 The MIT License (MIT)
 
 Copyright (c) .NET Foundation and Contributors
